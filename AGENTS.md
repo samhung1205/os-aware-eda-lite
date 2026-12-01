@@ -117,7 +117,7 @@ Purpose:
 
 - `mobilevit_sram_sweep.json`: single-profile SRAM/scheduler/OS-profile sweep.
 - `mobilevit_profile_sweep.json`: MobileViT-XXS vs MobileViT-S simplified profile comparison.
-- `mobilevit_runtime_aware_sweep.json`: EDA-Lite sweep using OS profiles from an external JSON file. Default: `runtime_os_profiles.example.json` (rows `os_profile_provenance=example`). Point it at `runtime_os_profiles.json` only after that file is `verified`.
+- `mobilevit_runtime_aware_sweep.json`: EDA-Lite sweep using the 75 verified Phase 2 profiles in `runtime_os_profiles.json`. The model-matched outputs have 504 XXS rows and 396 S rows, all `os_profile_provenance=verified`.
 - `mobilevit_runtime_aware_sweep_legacy_unverified.json`: runs the teammate-provided profiles with `allow_unverified_os_profiles: true`; rows are `unverified`, figures titled `[OS profile: UNVERIFIED]`.
 - `runtime_os_profiles.legacy_unverified.json`: the 22 teammate-provided `measured_*` profiles (values unchanged, metadata added). No raw CSVs, summary or run metadata exist for them and they use the legacy cross-model calibration, so they are **UNVERIFIED**, never measured evidence.
 - `mobilevit_sensitivity_sweep.json`: SRAM (128–2048 KB) x simulation deadline (top-level `deadline_ms` list) x built-in profiles, all four schedulers including `exhaustive`.
@@ -144,13 +144,13 @@ Main modules:
 
 - `analyze_runtime.py`: analyzes ROS2 runtime CSVs per configuration and `run_id`, rejects mixed runs, infers dropped frames from `frame_id` gaps when explicit dropped rows are absent, and generates runtime summary CSVs/SVG figures.
 - `build_os_profiles.py`: converts ROS2 runtime summary CSVs into EDA-Lite OS profile JSON, including latency, deadline miss, memory pressure, and drop pressure. Latency is normalised per model against that model's idle run (same resource profile); memory against a verifiable limit (CLI, cgroup `memory.max`, or host RAM — never max RSS). Writes `metadata` (baselines, per-profile model/run, source hashes, `provenance_status`).
-- `run_metadata.py`: writes `<run_id>.meta.json` per run (git commit, OS/kernel, CPU, Python/torch, ROS 2/RMW, QoS, `net.core.*`, requested vs effective limits, `measurement_class`, experiment parameters, parsed Fast DDS profile, `process.nice`). Never changes system settings.
+- `run_metadata.py`: writes `<run_id>.meta.json` per run (git commit, OS/kernel, CPU, Python/torch, ROS 2/RMW, QoS, `net.core.*`, requested vs effective limits, `measurement_class`, experiment parameters, parsed Fast DDS profile, `process.nice`, ordered JPEG dataset SHA-256). Never changes system settings.
 - `runtime_probe.py` (Phase 2 / Batch 2): `<run_id>.probe.json` from the launch scope — UDP sockets and Fast DDS `/dev/shm` segment sizes of both nodes (runtime proof the SHM-only XML was applied), per-node CPU/RSS/affinity/nice, cgroup memory, host load, SMT-sibling busy time. The sweep scripts fail a run whose probe does not confirm an SHM-only profile.
 - `aggregate_baseline.py` (Phase 2 / Batch 2): per-run table + per-condition mean/SD/min/max across runs (run = replicate), capacity / utilization / expected overload drop / `drop_cause`, SVG figures, SHA-256 manifest.
 - `aggregate_scheduling.py` (Phase 3 / Batch 1): scheduling runs → per-run table (arm / block / position from meta.json, probe fields, `on_time_fps`), per-arm across-run stats, within-block paired differences vs a reference arm (default `legacy_q1`), SHA-256 manifest. Batch 2 flags: `--by-scenario` (dynamic runs never pair with fixed-rate ones), repeatable `--reference-arm`, `--paired-stats` (SD, 95 % t-interval, sign counts, exact sign-flip p), `effective_miss_excl_tail_pct`.
 - `analyze_dynamic_phases.py` (Phase 3 / Batch 2): per-phase and step-transient outcomes of `fps_schedule` runs, across-run and paired tables. `plot_scheduling.py`: stdlib SVG figures of the formal benchmark. `host_load_gate.py`: waits until CPU_SET + SMT siblings and loadavg are quiet before a block (exit 4 if not).
 
-Provenance helpers: `src/provenance.py` (SHA-256 records, summary manifest, OS profile status, simulation `.provenance.json` sidecars). `scripts/check_runtime_provenance.py` verifies raw → summary → profiles → simulation: exit 0 VERIFIED (current state, Phase 2 / Batch 2), 1 BLOCKED (link missing), 2 BROKEN (hash mismatch / stale). `scripts/check_phase3_provenance.py` (Phase 3 / Batch 2) is the independent gate for `results/raw/ros2_phase3_formal/`: `git.dirty=false`, one commit with runtime code unchanged to HEAD, 25 identical controls, DDS probe, complete blocks, summary + aggregate manifests (VERIFIED for the 102 formal runs; the Batch 1 pilot is BROKEN by design: dirty tree). Both gates run in `ci_checks.sh provenance`.
+Provenance helpers: `src/provenance.py` (SHA-256 records, summary manifest, OS profile status, simulation `.provenance.json` sidecars). `scripts/check_runtime_provenance.py` verifies raw → summary → profiles → simulation: exit 0 VERIFIED, 1 BLOCKED (link missing), 2 BROKEN (hash mismatch / stale). `scripts/check_phase3_provenance.py` pins the 102 archived formal runs in `results/raw/ros2_phase3_formal/` to their measurement commit `7f0f160`. It checks ancestry, `git.dirty=false`, 25 identical controls, DDS probe, complete blocks, and summary + aggregate manifests. For new datasets it checks runtime code against HEAD and requires an identical dataset digest across runs. Both gates run in `ci_checks.sh provenance`.
 
 Legacy compatibility path:
 
@@ -196,7 +196,7 @@ Pipeline semantics (Phase 1 / Batch 4, audit P2-6):
 
 ### 6. CI, Environment And Repository Hygiene (Phase 1 / Batch 4)
 
-- `.github/workflows/ci.yml`: tests on Python 3.10–3.13 (nothing installed), `bash -n`, `scripts/audit_repro.py --strict`, provenance gate, 5× repeated test runs. Every step is `bash scripts/ci_checks.sh <step>`; `bash scripts/ci_checks.sh all` reproduces CI locally. CI installs no ROS 2; the gate reports `BLOCKED` as a warning and must never turn it into `VERIFIED`.
+- `.github/workflows/ci.yml`: stdlib tests on Python 3.10–3.13, `bash -n`, `scripts/audit_repro.py --strict`, provenance gate and 5× repeated test runs. Run these with `bash scripts/ci_checks.sh all`. A separate ROS 2 Humble job runs `bash scripts/run_ros2_smoke.sh` using temporary JPEGs. A provenance status of `BLOCKED` remains a warning.
 - Dependencies: `requirements-sim.txt` (stdlib only, empty), `requirements-ros2.txt` (pinned torch/torchvision/timm/numpy/psutil for the ROS 2 nodes), `environment.yml` (RoboStack Humble, Python 3.10, conda `opencv`), `requirements.txt` → `-r requirements-ros2.txt`. Solved and imported on the Phase 2 server; frozen in `environment.lock.yml` (pip shows `torch 2.5.1+cpu`).
 - Results policy (`results/README.md`, `.gitignore`): raw `results/raw/ros2/*.{csv,publisher.csv,meta.json}` tracked; derived `results/csv/*.csv` tracked with their `.provenance.json` / `.manifest.json`; figures tracked; `*.failed`, caches, `.DS_Store`, `~$*`, `ci-logs/` ignored.
 - `load_model_profile` validates finite numbers, unique layer names and `output_kb[i] == input_kb[i+1]`.
@@ -254,7 +254,7 @@ python3 -m src.ros2_runtime.build_os_profiles \
   --profile-prefix measured
 ```
 
-Add `--require-verified` to refuse writing anything that does not verify back to raw CSVs + run metadata. After real ROS2 data exists and `python3 scripts/check_runtime_provenance.py` reports `VERIFIED`, update `experiments/eda_lite/mobilevit_runtime_aware_sweep.json` so `os_profile_file` points to the generated `runtime_os_profiles.json`.
+Add `--require-verified` to refuse writing anything that does not verify back to raw CSVs + run metadata. The runtime-aware sweep already points to `runtime_os_profiles.json`; after regeneration, rerun both model outputs and check provenance.
 
 ### Run Runtime-Aware MobileViT EDA-Lite Sweep
 
@@ -407,28 +407,27 @@ Implemented:
 - README.
 - AI interaction log.
 - Phase 4 dashboard (`dashboard/`, static, offline) built by `src/dashboard/build_data.py` from the Phase 2 baseline and Phase 3 formal tables only; `--check` in CI; `scripts/check_table_regeneration.py` rebuilds the tables from raw runs; preview via `bash scripts/serve_dashboard.sh` (127.0.0.1 only). `report/PHASE4_RESULT.md`.
-- Release v1.0.0 preparation (`report/RELEASE_v1.0.0.md`): MIT `LICENSE` ("samhung1205 and contributors"; the contributor's consent was confirmed by the owner); `.github/workflows/pages.yml` publishes only `dashboard/` from `main` after both provenance gates (VERIFIED required), table regeneration and the bundle check pass. Keep dashboard paths relative (a test enforces it). Permissions are declared per job (a job-level block replaces the workflow-level one): build `contents: read` + `pages: read` (configure-pages needs it), deploy `contents: read` + `pages: write` + `id-token: write`; `GITHUB_TOKEN` only, no PAT or secrets. `src/ros2_uav_pipeline/package.xml` / `setup.py` still say `license TODO`: they are inside the Phase 3 gate's runtime paths, so editing them would make the gate BROKEN.
+- Release v1.0.0 preparation (`report/RELEASE_v1.0.0.md`): MIT `LICENSE` ("samhung1205 and contributors"; the contributor's consent was confirmed by the owner); `.github/workflows/pages.yml` publishes only `dashboard/` from `main` after both provenance gates (VERIFIED required), table regeneration and the bundle check pass. Keep dashboard paths relative (a test enforces it). Permissions are declared per job (a job-level block replaces the workflow-level one): build `contents: read` + `pages: read` (configure-pages needs it), deploy `contents: read` + `pages: write` + `id-token: write`; `GITHUB_TOKEN` only, no PAT or secrets.
+- `report/final_report.md` describes both formal ROS 2 benchmarks and the verified-profile EDA-Lite sweep. `experiments/ros2/run_sched_sensitivity.sh` defines the 153-run deadline/queue follow-up and checks each cell separately.
 
 Still not implemented / not present:
 
-- EDA-Lite runtime-aware sweep re-run with the verified `runtime_os_profiles.json` (Batch 2 generated the file; `mobilevit_runtime_aware_sweep.json` still points at the example file).
+- New ROS 2 sensitivity data across deadline, queue capacity, measurement dates and hosts.
 - Real model weights (the detector uses random-init timm weights; latency only).
 - Runtime-aware EDA-Lite scheduling (EDA-Lite schedules offline; OS profiles only re-weight the cost; the ROS 2 frame scheduler is separate and does not feed EDA-Lite).
 - ONNX parser.
 - Real LLM inference or KV-cache simulation.
 - Final presentation slides.
 
-(`src/ros2_uav_pipeline/` and a draft `report/final_report.md` are present.)
-
 ## Suggested Next Steps
 
 Prioritize in this order unless the user redirects:
 
-1. Draft report methodology and limitations based on MobileViT simplified simulation and ROS2 runtime-analysis pipeline.
+1. (Done) Update the final report with the MobileViT simulation methodology and verified ROS 2 results.
 2. (Done in Phase 2 / Batch 2) formal FPS/QoS/overload baseline under `results/raw/ros2/`, verified `runtime_os_profiles.json`, provenance `VERIFIED`.
 3. Phase 3: Batch 1 (policies + pilot) and Batch 2 (formal A/B, 102 runs, `report/PHASE3_BATCH2_RESULT.md`) done. Finding: deadline feasibility dropping beats Latest-Frame only when inter-arrival + service > deadline; Deadline-Guard = Adaptive (the utilisation switch adds nothing measurable). Phase 4 dashboard done (`report/PHASE4_RESULT.md`); it reports the guard as the effective mechanism.
-4. Re-run `mobilevit_runtime_aware_sweep.json` with real runtime-derived OS profiles.
-5. Generate final figures and write results discussion.
+4. (Done) Re-run `mobilevit_runtime_aware_sweep.json` with the verified runtime-derived OS profiles.
+5. Run the deadline/queue sensitivity protocol on an available benchmark host and across sessions.
 
 Avoid these unless explicitly requested:
 

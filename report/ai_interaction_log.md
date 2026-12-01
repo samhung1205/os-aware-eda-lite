@@ -524,3 +524,10 @@ Implementation decision:
 - README screenshots in `docs/images/` regenerated with headless Chrome from the current build (light scheme, 1440 px; phone 500 px).
 - Glossary: a 95% interval that excludes 0 is described as a statement about the mean under the t-model; sign consistency across blocks is the separate block count (the old wording conflated them).
 - First viewport: the term key (Δ effective miss, pp, ρ, S / XXS, + 25 ms) moved into the plate head; on short screens the space above the plate is tightened so all four lanes still fit at 1280 × 720. The zh headline keeps 邊緣偵測器 together. Reference-line labels no longer collide with the Baseline throughput curves or end labels.
+
+## 2026-12-02 — Follow-up after project review
+
+- The user asked to implement the review recommendations in order. Updated the final report from the verified Phase 2/3 evidence and kept the original raw data and formal tables.
+- Added an ordered JPEG content digest to run metadata, removed black-frame substitution, and added a real ROS 2 Humble integration smoke. The smoke checked Legacy and Deadline-Guard launches and verified that a corrupt JPEG invalidates the run. Temporary smoke outputs are functional test evidence. The historical gate now pins the exact original measurement commit. New datasets require a consistent input digest and matching runtime source.
+- Added an interleaved sensitivity protocol covering deadline and queue capacity across 51 blocks (153 runs). It preserves a separate evidence chain for each condition and session. No new sensitivity measurements have been included in the report.
+- Re-ran EDA-Lite for XXS and S using the 75 hash-verified Phase 2 OS profiles. The 900 simulation rows show variation in the estimated cost and the same partition within each model/scheduler/SRAM combination.

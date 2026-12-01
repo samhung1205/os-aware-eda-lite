@@ -114,7 +114,7 @@ def _launch_setup(context, *args, **kwargs):
         ))
         for process, label in ((detector, 'mobilevit_detector_node'), (publisher, 'image_stream_node'))
     ]
-    return [publisher, detector, *shutdown_on_exit]
+    return [*shutdown_on_exit, publisher, detector]
 
 
 def generate_launch_description():

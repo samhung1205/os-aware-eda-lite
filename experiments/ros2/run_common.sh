@@ -79,6 +79,7 @@ run_start_probe() {
 # just ended have exited, so the next run never starts while they are still shutting down.
 _wait_nodes_exit() {
   local cg="" deadline=$(( SECONDS + ${NODE_EXIT_TIMEOUT:-15} )) pid left
+  [[ -r /proc/self/cgroup ]] || return 0
   cg="/sys/fs/cgroup$(sed -n 's/^0:://p' /proc/self/cgroup 2>/dev/null)"
   [[ -r "$cg/cgroup.procs" ]] || return 0
   while (( SECONDS < deadline )); do

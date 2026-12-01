@@ -278,21 +278,17 @@ class EdaLiteTest(unittest.TestCase):
         )
 
     def test_mobilevit_runtime_aware_sweep_config_uses_os_profile_file(self):
-        # Batch 3 (P0-3): the default runtime-aware config uses the example
-        # profiles (labelled "example") until verified measured profiles exist.
         repo_root = Path(__file__).resolve().parents[1]
-        os_profile_path = repo_root / "experiments/eda_lite/runtime_os_profiles.example.json"
-        os_profile_payload = json.loads(os_profile_path.read_text(encoding="utf-8"))
-        os_profile_names = os_profile_payload["os_profiles"]
-
-        rows = run_simulation(
-            repo_root / "data/model_profiles/mobilevit_xxs_simplified.json",
-            repo_root / "experiments/eda_lite/mobilevit_runtime_aware_sweep.json",
-        )
-
-        self.assertEqual(len(rows), 4 * 3 * len(os_profile_names))
-        self.assertEqual({row["os_profile"] for row in rows}, set(os_profile_names))
-        self.assertEqual({row["os_profile_provenance"] for row in rows}, {"example"})
+        for model, profile_count in (("xxs", 42), ("s", 33)):
+            with self.subTest(model=model):
+                rows = run_simulation(
+                    repo_root / f"data/model_profiles/mobilevit_{model}_simplified.json",
+                    repo_root / "experiments/eda_lite/mobilevit_runtime_aware_sweep.json",
+                )
+                self.assertEqual(len(rows), 4 * 3 * profile_count)
+                self.assertEqual(len({row["os_profile"] for row in rows}), profile_count)
+                self.assertEqual({row["os_profile_provenance"] for row in rows}, {"verified"})
+                self.assertTrue(all(f"mobilevit_{model}_" in row["os_profile"] for row in rows))
 
 
 def _small_layers():

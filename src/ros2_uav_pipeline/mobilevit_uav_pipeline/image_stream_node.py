@@ -4,19 +4,18 @@ from rclpy.node import Node
 from rcl_interfaces.msg import ParameterDescriptor
 from sensor_msgs.msg import Image
 from cv_bridge import CvBridge
-import numpy as np
 import cv2
-import os
-import glob
 import csv
 import time
 
 try:  # installed package (ros2 run / ros2 launch <package>)
+    from mobilevit_uav_pipeline.dataset import image_paths
     from mobilevit_uav_pipeline.run_log import (
         DISABLED, PUBLISHER_CSV_HEADER, create_run_csv, ns_to_stamp, parse_fps_schedule,
         resolve_run_id, scheduled_fps,
     )
 except ImportError:  # executed by file path from the checked-in launch file
+    from dataset import image_paths
     from run_log import (
         DISABLED, PUBLISHER_CSV_HEADER, create_run_csv, ns_to_stamp, parse_fps_schedule,
         resolve_run_id, scheduled_fps,
@@ -52,12 +51,8 @@ class ImageStreamNode(Node):
         # 開啟資料夾中的第一張圖片作為預設圖片建立 Publisher，模擬網路堆疊中傳送端 (Sender)
         self.publisher_ = self.create_publisher(Image, 'image_raw', 10)
         
-        # 讀取 COCO 資料夾下所有的 .jpg 圖片路徑
-        self.image_paths = sorted(glob.glob(os.path.join(dataset_path, '*.jpg')))
-        if not self.image_paths:
-            self.get_logger().error(f'在 {dataset_path} 找不到任何圖片！請確認路徑。')
-        else:
-            self.get_logger().info(f'成功載入 {len(self.image_paths)} 張真實圖片。')
+        self.image_paths = image_paths(dataset_path)
+        self.get_logger().info(f'找到 {len(self.image_paths)} 張輸入圖片。')
             
         self.current_img_idx = 0
         
@@ -90,20 +85,11 @@ class ImageStreamNode(Node):
             self.streaming = True
             self.stream_start_perf = time.perf_counter()
             self.get_logger().info('偵測到 subscriber，開始發布 frame 0。')
-        if not self.image_paths:
-            # 如果沒有圖片，產生一個黑畫面作為 Fallback，避免程式崩潰
-            img_array = np.zeros((1080, 1920, 3), dtype=np.uint8)
-        else:
-            # 讀取真實 OpenCV 影像
-            img_path = self.image_paths[self.current_img_idx]
-            img_array = cv2.imread(img_path)
-            
-            if img_array is None:
-                self.get_logger().warning(f'無法讀取圖片: {img_path}')
-                img_array = np.zeros((1080, 1920, 3), dtype=np.uint8)
-                
-            # 準備讀取下一張，若到盡頭則從頭開始 (Loop)
-            self.current_img_idx = (self.current_img_idx + 1) % len(self.image_paths)
+        img_path = self.image_paths[self.current_img_idx]
+        img_array = cv2.imread(str(img_path))
+        if img_array is None:
+            raise ValueError(f'無法讀取輸入圖片: {img_path}')
+        self.current_img_idx = (self.current_img_idx + 1) % len(self.image_paths)
         
         # 將 numpy array (OpenCV BGR) 轉換為 ROS 2 的 sensor_msgs/Image 訊息
         msg = self.bridge.cv2_to_imgmsg(img_array, encoding="bgr8")

@@ -432,9 +432,9 @@ def case_p0_3() -> bool:
                           capture_output=True, text=True)
     print("  " + proc.stdout.strip().replace("\n", "\n  "))
     tracked = REPO / "results/csv/eda_lite_mobilevit_runtime_aware_sweep.csv"
-    regen = run_simulation_with_config(PROFILES["xxs"], _load_cfg(RUNTIME_CFG))
     stale = False
-    if tracked.exists():
+    regen = run_simulation_with_config(PROFILES["xxs"], _load_cfg(RUNTIME_CFG)) if proc.returncode == 0 else []
+    if regen and tracked.exists():
         with tracked.open(encoding="utf-8", newline="") as f:
             tracked_rows = list(csv.DictReader(f))
         key = lambda r: (r["os_profile"], r["sram_kb"], r["scheduler"], r["os_aware_total_cost"], r["subgraphs"])  # noqa: E731
@@ -442,7 +442,7 @@ def case_p0_3() -> bool:
         print(f"  tracked {tracked.name}: {len(tracked_rows)} rows; regeneration from the default "
               f"config matches: {not stale}")
     default_sources = {r.get("os_profile_provenance") for r in regen}
-    unlabeled_default = not default_sources <= {"example", "verified"}
+    unlabeled_default = bool(regen) and default_sources != {"verified"}
     legacy_cfg = _load_cfg(LEGACY_RUNTIME_CFG) if LEGACY_RUNTIME_CFG.exists() else None
     silently_used = False
     if legacy_cfg is not None:
@@ -462,7 +462,7 @@ def case_p0_3() -> bool:
     return _verdict(
         "P0-3", reproduced,
         "measured_* profiles lack raw CSV/summary; tracked runtime-aware CSV is stale"
-        + ("" if reproduced else " -- mechanism fixed; raw ROS2 data still missing (needs a real run)"),
+        + (" -- raw ROS 2 data needed" if proc.returncode == 1 else ""),
         blocked=proc.returncode == 1,
     )
 

@@ -312,16 +312,21 @@ Calibration (audit P1-7):
 - `memory_pressure = avg_memory_mb / reference`, reference = `--memory-reference-mb`, else the run's effective cgroup limit (`memory_limit_mb`), else host RAM (`host_memory_mb`). No reference → error (the old max-RSS normalisation is gone).
 - `metadata` records every baseline (value, condition, run_ids), each profile's model/run/measurement class/memory reference, the source summary + manifest SHA-256, and `provenance_status` (`verified` only if the manifest verifies to raw CSVs and every run has metadata with `measurement_class` `constrained` or `unconstrained`). `--require-verified` writes nothing otherwise.
 
-Then update `experiments/eda_lite/mobilevit_runtime_aware_sweep.json` so `os_profile_file` points to `runtime_os_profiles.json`, and run:
+The default sweep reads the verified `runtime_os_profiles.json`. Regenerate both model outputs with these commands.
 
 ```bash
 python3 -m src.eda_lite.run_simulation \
   --profile data/model_profiles/mobilevit_xxs_simplified.json \
   --config experiments/eda_lite/mobilevit_runtime_aware_sweep.json \
   --output results/csv/eda_lite_mobilevit_runtime_aware_sweep.csv
+
+python3 -m src.eda_lite.run_simulation \
+  --profile data/model_profiles/mobilevit_s_simplified.json \
+  --config experiments/eda_lite/mobilevit_runtime_aware_sweep.json \
+  --output results/csv/eda_lite_mobilevit_s_runtime_aware_verified.csv
 ```
 
-`mobilevit_runtime_aware_sweep.json` uses `runtime_os_profiles.example.json` by default (rows labelled `example`; not measured data). The teammate-provided `measured_*` profiles were moved to `runtime_os_profiles.legacy_unverified.json`; `mobilevit_runtime_aware_sweep_legacy_unverified.json` runs them with `allow_unverified_os_profiles: true` (rows labelled `unverified`). See `report/runtime_result_provenance.md` before using any runtime-derived number.
+`runtime_os_profiles.example.json` contains example profiles. The teammate-provided profiles remain in `runtime_os_profiles.legacy_unverified.json` with the dedicated `mobilevit_runtime_aware_sweep_legacy_unverified.json` configuration and `unverified` row labels. See [data provenance](DATA_PROVENANCE.md).
 
 Model matching: runtime-derived profiles carry the ROS2 model they were measured on (`metadata.profiles[name].model_name`), and model profiles declare `runtime_model_name` (`mobilevit_xxs` / `mobilevit_s`). Profiles listed by the file are filtered to the simulated model; an explicitly configured profile from another model is an error.
 

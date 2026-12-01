@@ -90,10 +90,14 @@ Legacy 路徑（推論在 DDS callback 內）與 application 路徑的差異同�
 
 ---
 
-## 6. 未來工作
+## 6. 以實測 profiles 驅動的 EDA-Lite 模擬
+
+預設 runtime-aware sweep 使用 Phase 2 基準測試產生的 75 個已驗證 profiles。XXS 使用 42 個、S 使用 33 個，各比較 4 種 SRAM 預算（256、512、1024、2048 KB）及 3 種排程器（逐層、Greedy、DP）。在兩個模型的 24 個「排程器 × SRAM」組合中，輸入不同的 OS 壓力都改變了估計總成本，每組的層融合切分維持一致。這個觀察適用於本次配置與粗粒度模型。[XXS 模擬 CSV](../results/csv/eda_lite_mobilevit_runtime_aware_sweep.csv) · [S 模擬 CSV](../results/csv/eda_lite_mobilevit_s_runtime_aware_verified.csv)
+
+## 7. 未來工作
 
 - 探測 Adaptive 可能產生差異的區間：ρ ≈ 1 且 queue 較長、更大的 deadline / service 比、突發或高變異的 service time。
 - 在其他硬體、不同日期重複量測；加入 CPU governor / isolation sweep。
 - 使用預訓練權重，同時報告 accuracy 與 latency。
-- 使用已驗證的 `runtime_os_profiles.json` 重新執行 EDA-Lite runtime-aware sweep（目前只用過 example / legacy profile）。
+- 執行已定義的 [deadline 與佇列容量實驗](../experiments/ros2/README.md#deadline-and-queue-capacity-sensitivity)，收集跨日期／主機的重複量測。
 - 以事先宣告的 margin 對 Adaptive vs Guard 進行正式 equivalence test（TOST）。

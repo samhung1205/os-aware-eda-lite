@@ -161,6 +161,22 @@ class FormalDriverTest(unittest.TestCase):
         proc, _ = _formal_plan(FORMAL_CONDITIONS="a|mobilevit_s|20|0|-|0")
         self.assertEqual(proc.returncode, 2)
 
+    def test_sensitivity_plan_keeps_deadlines_and_capacities_distinct(self):
+        proc = subprocess.run(
+            ["bash", "experiments/ros2/run_sched_sensitivity.sh"], cwd=REPO,
+            env={**os.environ, "DRY_RUN": "1"}, capture_output=True, text=True,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        plan = [line.strip().split("|") for line in proc.stdout.splitlines() if line.startswith("  ")
+                and "|" in line]
+        self.assertEqual(len(plan), 51)
+        self.assertEqual({(int(p[8]), int(p[9])) for p in plan if p[4] == "20"},
+                         {(deadline, cap) for deadline in (80, 100, 130) for cap in (2, 5, 10)})
+        self.assertEqual({p[4] for p in plan}, {"18", "20", "30"})
+        self.assertTrue(all(set(p[7].split()) == {"latest_frame", "deadline_guard", "adaptive"} for p in plan))
+        proc, _ = _formal_plan(FORMAL_CONDITIONS="a|mobilevit_s|20|0|-|2|100|0")
+        self.assertEqual(proc.returncode, 2)
+
     def test_git_and_load_gate_before_every_block(self):
         text = (REPO / "experiments/ros2/run_sched_formal.sh").read_text()
         loop = text[text.index('for entry in "${plan[@]}"; do'):]

@@ -264,22 +264,25 @@ class RepositoryHygieneTest(unittest.TestCase):
 class ContinuousIntegrationTest(unittest.TestCase):
     """P2-1 / P2-5: the workflow runs the checks, and the checks themselves behave."""
 
-    def test_workflow_runs_every_check_without_ros2(self):
+    def test_workflow_separates_stdlib_checks_and_ros2_smoke(self):
         text = (REPO / ".github/workflows/ci.yml").read_text(encoding="utf-8")
         for step in ("tests", "shell", "audit", "provenance", "repeat 5"):
             self.assertIn(f"bash scripts/ci_checks.sh {step}", text)
         for version in ("3.10", "3.11", "3.12", "3.13"):
             self.assertIn(f'"{version}"', text)
-        commands = [ln.split("run:", 1)[1] for ln in text.splitlines() if ln.strip().startswith("run:")]
-        self.assertTrue(commands)
-        for command in commands:  # CI installs nothing: stdlib only, no ROS 2
-            self.assertNotIn("pip", command)
-            self.assertNotIn("conda", command)
-            self.assertNotIn("apt", command)
         self.assertNotIn("continue-on-error", text)
         # The Phase 3 gate needs the measurement commit in history: the job that runs it must not
         # use the default shallow checkout (it would report BROKEN on GitHub but pass locally).
         jobs = re.split(r"\n  (?=[a-z][\w-]*:\n)", text.split("\njobs:\n", 1)[1])
+        smoke = [job for job in jobs if "bash scripts/run_ros2_smoke.sh" in job]
+        self.assertEqual(len(smoke), 1)
+        self.assertIn("ros:humble-ros-base-jammy", smoke[0])
+        for job in jobs:
+            if job != smoke[0]:
+                commands = (line.strip().removeprefix("run: ") for line in job.splitlines())
+                for command in commands:
+                    self.assertFalse(command.startswith(
+                        ("pip install", "python3 -m pip install", "conda install", "apt-get install")))
         gate_jobs = [j for j in jobs if "ci_checks.sh provenance" in j]
         self.assertEqual(len(gate_jobs), 1)
         self.assertIn("fetch-depth: 0", gate_jobs[0])
