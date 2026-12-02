@@ -34,3 +34,8 @@ results/raw/ros2_phase3_pilot/*.failed
 # Phase 3 / Batch 2 formal A/B benchmark: tracked; verified by scripts/check_phase3_provenance.py.
 !results/raw/ros2_phase3_formal/*.csv
 results/raw/ros2_phase3_formal/*.failed
+# ROS 2 scheduling sensitivity benchmark (session 2026-12-02, commit f61ccd6): archived raw runs
+# + SHA256SUMS, per-condition tables; rebuilt / verified by scripts/ros2_sensitivity_tables.sh.
+!results/raw/ros2_sensitivity_20261202/*/*.csv
+!results/csv/ros2_sensitivity_20261202/*/*.csv
+results/raw/ros2_sensitivity_20261202/*/*.failed

@@ -112,6 +112,15 @@ check_provenance() {
     1) echo "== phase 3 provenance: BLOCKED (formal scheduling data not present; not a pass, not a failure)" ;;
     *) echo "!! phase 3 provenance BROKEN (exit ${p3})" >&2; return "$p3" ;;
   esac
+  # ROS 2 deadline / queue-capacity sensitivity session: archive SHA-256 list + 11 Phase 3 gates.
+  local sens=0
+  if [[ -d results/raw/ros2_sensitivity_20261202 ]]; then
+    bash scripts/ros2_sensitivity_tables.sh verify || sens=$?
+    case "$sens" in
+      0) echo "== sensitivity provenance: VERIFIED (11 conditions)" ;;
+      *) echo "!! sensitivity provenance not VERIFIED (exit ${sens})" >&2; return "$sens" ;;
+    esac
+  fi
 }
 
 # Phase 4 dashboard: the committed bundle (dashboard/data/) must equal a fresh build from the

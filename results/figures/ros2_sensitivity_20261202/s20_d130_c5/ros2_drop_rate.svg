@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" role="img">
+<style>text{font-family:Arial,sans-serif;fill:#1f2933}.axis{stroke:#334155;stroke-width:1.2}.grid{stroke:#d7dee8;stroke-width:1}.title{font-size:20px;font-weight:700}.tick{font-size:12px;fill:#52616f}.label{font-size:12px}</style>
+<rect x="0" y="0" width="980" height="560" fill="#ffffff"/>
+<text class="title" x="490.0" y="34" text-anchor="middle">Frame drop rate (%)</text>
+<line class="grid" x1="84" y1="412.0" x2="948" y2="412.0"/>
+<text class="tick" x="74" y="416.0" text-anchor="end">0</text>
+<line class="grid" x1="84" y1="327.0" x2="948" y2="327.0"/>
+<text class="tick" x="74" y="331.0" text-anchor="end">3.45237</text>
+<line class="grid" x1="84" y1="242.0" x2="948" y2="242.0"/>
+<text class="tick" x="74" y="246.0" text-anchor="end">6.90475</text>
+<line class="grid" x1="84" y1="157.0" x2="948" y2="157.0"/>
+<text class="tick" x="74" y="161.0" text-anchor="end">10.3571</text>
+<line class="grid" x1="84" y1="72.0" x2="948" y2="72.0"/>
+<text class="tick" x="74" y="76.0" text-anchor="end">13.8095</text>
+<line class="axis" x1="84" y1="412" x2="948" y2="412"/>
+<line class="axis" x1="84" y1="72" x2="84" y2="412"/>
+<rect x="96.0" y="82.0" width="44.8" height="330.0" fill="#3d8f5a"/>
+<text class="tick" x="118.4" y="76.0" text-anchor="middle">13.40</text>
+<text class="label" transform="translate(118.4 430) rotate(45)" text-anchor="start">sched s 20.0fps q10 d0 run1</text>
+<rect x="152.8" y="103.8" width="44.8" height="308.2" fill="#3d8f5a"/>
+<text class="tick" x="175.2" y="97.8" text-anchor="middle">12.52</text>
+<text class="label" transform="translate(175.2 430) rotate(45)" text-anchor="start">sched s 20.0fps q10 d0 run2</text>
+<rect x="209.6" y="101.6" width="44.8" height="310.4" fill="#3d8f5a"/>
+<text class="tick" x="232.0" y="95.6" text-anchor="middle">12.61</text>
+<text class="label" transform="translate(232.0 430) rotate(45)" text-anchor="start">sched s 20.0fps q10 d0 run3</text>
+<rect x="266.4" y="72.0" width="44.8" height="340.0" fill="#3d8f5a"/>
+<text class="tick" x="288.8" y="66.0" text-anchor="middle">13.81</text>
+<text class="label" transform="translate(288.8 430) rotate(45)" text-anchor="start">sched s 20.0fps q10 d0 run4</text>
+<rect x="323.2" y="106.0" width="44.8" height="306.0" fill="#3d8f5a"/>
+<text class="tick" x="345.6" y="100.0" text-anchor="middle">12.43</text>
+<text class="label" transform="translate(345.6 430) rotate(45)" text-anchor="start">sched s 20.0fps q10 d0 run5</text>
+<rect x="380.0" y="85.9" width="44.8" height="326.1" fill="#3d8f5a"/>
+<text class="tick" x="402.4" y="79.9" text-anchor="middle">13.24</text>
+<text class="label" transform="translate(402.4 430) rotate(45)" text-anchor="start">sched s 20.0fps q10 d0 run6</text>
+<rect x="436.8" y="105.7" width="44.8" height="306.3" fill="#3d8f5a"/>
+<text class="tick" x="459.2" y="99.7" text-anchor="middle">12.44</text>
+<text class="label" transform="translate(459.2 430) rotate(45)" text-anchor="start">sched s 20.0fps q10 d0 run7</text>
+<rect x="493.6" y="121.1" width="44.8" height="290.9" fill="#3d8f5a"/>
+<text class="tick" x="516.0" y="115.1" text-anchor="middle">11.82</text>
+<text class="label" transform="translate(516.0 430) rotate(45)" text-anchor="start">sched s 20.0fps q10 d0 run8</text>
+<rect x="550.4" y="109.1" width="44.8" height="302.9" fill="#3d8f5a"/>
+<text class="tick" x="572.8" y="103.1" text-anchor="middle">12.30</text>
+<text class="label" transform="translate(572.8 430) rotate(45)" text-anchor="start">sched s 20.0fps q10 d0 run9</text>
+<rect x="607.2" y="88.1" width="44.8" height="323.9" fill="#3d8f5a"/>
+<text class="tick" x="629.6" y="82.1" text-anchor="middle">13.15</text>
+<text class="label" transform="translate(629.6 430) rotate(45)" text-anchor="start">sched s 20.0fps q10 d0 run10</text>
+<rect x="664.0" y="85.9" width="44.8" height="326.1" fill="#3d8f5a"/>
+<text class="tick" x="686.4" y="79.9" text-anchor="middle">13.24</text>
+<text class="label" transform="translate(686.4 430) rotate(45)" text-anchor="start">sched s 20.0fps q10 d0 run11</text>
+<rect x="720.8" y="134.5" width="44.8" height="277.5" fill="#3d8f5a"/>
+<text class="tick" x="743.2" y="128.5" text-anchor="middle">11.27</text>
+<text class="label" transform="translate(743.2 430) rotate(45)" text-anchor="start">sched s 20.0fps q10 d0 run12</text>
+<rect x="777.6" y="103.3" width="44.8" height="308.7" fill="#3d8f5a"/>
+<text class="tick" x="800.0" y="97.3" text-anchor="middle">12.54</text>
+<text class="label" transform="translate(800.0 430) rotate(45)" text-anchor="start">sched s 20.0fps q10 d0 run13</text>
+<rect x="834.4" y="91.5" width="44.8" height="320.5" fill="#3d8f5a"/>
+<text class="tick" x="856.8" y="85.5" text-anchor="middle">13.02</text>
+<text class="label" transform="translate(856.8 430) rotate(45)" text-anchor="start">sched s 20.0fps q10 d0 run14</text>
+<rect x="891.2" y="91.5" width="44.8" height="320.5" fill="#3d8f5a"/>
+<text class="tick" x="913.6" y="85.5" text-anchor="middle">13.02</text>
+<text class="label" transform="translate(913.6 430) rotate(45)" text-anchor="start">sched s 20.0fps q10 d0 run15</text>
+</svg>
