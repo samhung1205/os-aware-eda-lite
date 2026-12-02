@@ -1,0 +1,3 @@
+{"label": "sensitivity_s18_d100_c5_b1", "loadavg_1m": 2.12, "max_busy_pct": 15.0, "max_loadavg": 6.0, "pid": 4070709, "quiet": true, "reasons": [], "time": "2026-12-02T02:28:51+0800", "watched_cpus_busy_pct": {"12": 0.33, "13": 0.0, "14": 0.0, "15": 0.0}}
+{"label": "sensitivity_s18_d100_c5_b2", "loadavg_1m": 1.99, "max_busy_pct": 15.0, "max_loadavg": 6.0, "pid": 4089617, "quiet": true, "reasons": [], "time": "2026-12-02T03:28:47+0800", "watched_cpus_busy_pct": {"12": 0.0, "13": 0.0, "14": 0.0, "15": 0.0}}
+{"label": "sensitivity_s18_d100_c5_b3", "loadavg_1m": 2.12, "max_busy_pct": 15.0, "max_loadavg": 6.0, "pid": 4108222, "quiet": true, "reasons": [], "time": "2026-12-02T04:28:44+0800", "watched_cpus_busy_pct": {"12": 0.0, "13": 0.0, "14": 0.0, "15": 0.0}}

@@ -1,0 +1,439 @@
+{
+  "schema": "ros2_runtime_summary_manifest/v1",
+  "generator": "src.ros2_runtime.analyze_runtime",
+  "git": {
+    "commit": "f61ccd63090088509b228986cc378f4b03f0f2f2",
+    "dirty": true
+  },
+  "settings": {
+    "warmup_frames": 0
+  },
+  "summary": {
+    "path": "summary.csv",
+    "sha256": "286cd06b9b40a4e6aa7c1b074a9b3851e01b05cf307ec19a87cd5f1221c5f170"
+  },
+  "inputs": [
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b1.csv",
+      "sha256": "c00ca987d24990d614ba8dfabe7c8945d25965e0be1d2dae9593096f7fb1b5df",
+      "kind": "detector_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b1.publisher.csv",
+      "sha256": "335dbbb90afe168290b0c2ff343f6737d09bb089ed6fa33d36a9d863643a7d04",
+      "kind": "publisher_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b2.csv",
+      "sha256": "7ab51a0d7de936416fffec6cbb5c6a75d4427a5ca0dc9497d3d36ed1f6ce33f0",
+      "kind": "detector_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b2.publisher.csv",
+      "sha256": "c900170b6438bffb7cb9255c93418132aecdd4b456fda2d98290409d8d494192",
+      "kind": "publisher_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b3.csv",
+      "sha256": "510db1eee6219c09b671ac3ef09d5013a626e01af28e325732ae2060dcca70ec",
+      "kind": "detector_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b3.publisher.csv",
+      "sha256": "45f4fd602d2c91a5b9c330b2ceff32df0acf97b0df946d93f263359183217983",
+      "kind": "publisher_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b4.csv",
+      "sha256": "9dc9f0690728a3392a3e0fbc1c13cbd3b3bec8949a6b43998083421e0489bfd1",
+      "kind": "detector_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b4.publisher.csv",
+      "sha256": "c071e3ed03d56eab90db1194723ae4fcf2b9a03725626edf8aa2ba23cef95992",
+      "kind": "publisher_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b5.csv",
+      "sha256": "f01ce8e97db58801050ac942c110929a668dbddd0847331212101b0bd32745f2",
+      "kind": "detector_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b5.publisher.csv",
+      "sha256": "707307c313b50874d0a38eee1d44f66a7412839dc3bde27cd7ae1f56c0f6bfec",
+      "kind": "publisher_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b1.csv",
+      "sha256": "82bbbbcc44a486327d508a0014b93bbf85e5b94248a927cdf23120abf26e0191",
+      "kind": "detector_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b1.publisher.csv",
+      "sha256": "e6a26268b69b927b2b72410cb600eca3c9d41fa487de01ca4875c8fda8a14925",
+      "kind": "publisher_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b2.csv",
+      "sha256": "42cb2d16f84524c5b6965ed92e50f051512f4d877e543436340b7fb8688f1ac1",
+      "kind": "detector_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b2.publisher.csv",
+      "sha256": "32b3b232f0a6dc21b2ebaa4b26c6d8e55183a6fcb2687bdc759b2bc7298e0252",
+      "kind": "publisher_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b3.csv",
+      "sha256": "457587d6a1d33e6148478e55fb48b35db4230de2484b98dd3eb573525a192b79",
+      "kind": "detector_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b3.publisher.csv",
+      "sha256": "6f2f1a7b8def86665d2c5d7fc7182aea3472b68ee5f5514b9d18eb0484fee094",
+      "kind": "publisher_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b4.csv",
+      "sha256": "e01ea9de3f84e376f97210b67d55f0f91471fef31e08957daf553898a5cf130c",
+      "kind": "detector_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b4.publisher.csv",
+      "sha256": "5c8924ed45f2b8576d7954dba71170ac1e38b848df14dee607017aa2e3cee6a4",
+      "kind": "publisher_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b5.csv",
+      "sha256": "fcbad8d46387854583dc3a40af3fc4ef0b9794393d12417e9e92ae8770e08c2f",
+      "kind": "detector_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b5.publisher.csv",
+      "sha256": "b54ba9e8bf4bab6ad1306456617f69e6d7d628aaf16c7497760224bd859960dc",
+      "kind": "publisher_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b1.csv",
+      "sha256": "4b27db7823c1a2d1d329536403262df72a3830baeec376ff8d8bb1cb069dba9c",
+      "kind": "detector_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b1.publisher.csv",
+      "sha256": "4a8c9dc837e00e46bfba837fae8a95550bf96f5dd445cb46c2cc9e2639381af2",
+      "kind": "publisher_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b2.csv",
+      "sha256": "bfe211641d60d4652fc95b01f9abe16dd170658ab955394c813c147a3dd378a2",
+      "kind": "detector_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b2.publisher.csv",
+      "sha256": "b355ce94e72be0bfc328fe8c0aa8ee3d30948bcb7fd197a37defd64d7d89a168",
+      "kind": "publisher_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b3.csv",
+      "sha256": "a43d3cbf5c1d7c8e17914546764d5fa8168c64b81e1f9ca75a6792fc846c32f7",
+      "kind": "detector_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b3.publisher.csv",
+      "sha256": "25a08f495f6f1e99c9f0f78d72d3f258da97e77df60c369a25cc3c8a5a1f27a2",
+      "kind": "publisher_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b4.csv",
+      "sha256": "5c4f54258cafccf0ee14abe241b80903b54db9ce5b76b285bc283a02d2baf248",
+      "kind": "detector_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b4.publisher.csv",
+      "sha256": "d4f80ee3937e001d537bfe157d6f3a7ce43490cae483fef7de85f18ab6780e18",
+      "kind": "publisher_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b5.csv",
+      "sha256": "b931485b9b4c481ca42c67368eaf258fd000391eb0f388c9c1be0ca0b547ffa5",
+      "kind": "detector_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b5.publisher.csv",
+      "sha256": "cce39d4032180817b0d1fb83b6ae150448da616dfff5b1f72ee8bcfe4859ed68",
+      "kind": "publisher_csv"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b1.meta.json",
+      "sha256": "85b00188a3288712a17610f69835e9e2bfea6bb37b8fa3a7bafa5bb0b217a08b",
+      "kind": "run_metadata"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b2.meta.json",
+      "sha256": "b68a37c5b36803be6391841b36516501fd88ef439f7eeb430535a29447453450",
+      "kind": "run_metadata"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b3.meta.json",
+      "sha256": "87f1547ab1ceaff5508d6111db34952c8c2bb4343c1b163e5cb7aa6a1e37e18f",
+      "kind": "run_metadata"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b4.meta.json",
+      "sha256": "609f95d49583a30db0e4260a10c54d9384f0ebd57434dbc0c1a132398c6c3238",
+      "kind": "run_metadata"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b5.meta.json",
+      "sha256": "1123399d776d7f4faf83c7d5b51598851746c7d2b980fc1bc895d69fc532305d",
+      "kind": "run_metadata"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b1.meta.json",
+      "sha256": "978cdd3add6ceb0e58a8eb7283a63eefd4e9bdd97b9b65ebee6dc65f770c5872",
+      "kind": "run_metadata"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b2.meta.json",
+      "sha256": "aa82f9bc8366beb410acd6c9a1e60374ee9ba71546751087147bef54061baa2f",
+      "kind": "run_metadata"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b3.meta.json",
+      "sha256": "6bae847119e90318fb0c50f10abb6df3f746d07872497c97dc0ed932a6adf7d9",
+      "kind": "run_metadata"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b4.meta.json",
+      "sha256": "9c8b8d7f27f58b72470cada454c6a9545a13208783ce3bde013bc5a6046a9a6e",
+      "kind": "run_metadata"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b5.meta.json",
+      "sha256": "7c0a1084c1864b178595948ca5a6b5c77d25bedd2d95f191290a16cdf48e6dc7",
+      "kind": "run_metadata"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b1.meta.json",
+      "sha256": "8674703fcbea783ed3b0c392c26da39ea7d486ae3c581728375019dad16205ba",
+      "kind": "run_metadata"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b2.meta.json",
+      "sha256": "0126d361b290f93a7ece054b25447d71a3e35440309e447f82beb4b518b1c19d",
+      "kind": "run_metadata"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b3.meta.json",
+      "sha256": "c273c0d4863c3838478e4384703c231e60edc187d62b0cb00bc698ace69cec49",
+      "kind": "run_metadata"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b4.meta.json",
+      "sha256": "7cb97f559cec3074691a27985ba94a08e72141dea87929b52a10e2521a2a82c5",
+      "kind": "run_metadata"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b5.meta.json",
+      "sha256": "304de44e695bfe387625b8bcf93fc10bb39b73582539e6fc716ac2f9f4c0be22",
+      "kind": "run_metadata"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b1.probe.json",
+      "sha256": "6e0da27b36aa8b22cf16e704707f78e7cf9537dbbbd0c1fd54977bd3feeae7e1",
+      "kind": "runtime_probe"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b2.probe.json",
+      "sha256": "1a4aafe9f27d3ea2e15d6353a55095819462f21dc9eed1350ac7f250554b10d6",
+      "kind": "runtime_probe"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b3.probe.json",
+      "sha256": "473a34b9e1d12e5180854d8b095c695d15ff865f206bef9b36a89af752d1b472",
+      "kind": "runtime_probe"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b4.probe.json",
+      "sha256": "3c2eb0b2d5488d015bf291f2248c93462cf5f7322439b7cfa7068211d9e1f18e",
+      "kind": "runtime_probe"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b5.probe.json",
+      "sha256": "8e23f61d8447cd338cfe16542b07d80d303ce6fbc419982ec95f6712fccb291a",
+      "kind": "runtime_probe"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b1.probe.json",
+      "sha256": "153cf7f90d0265b99905e65accd7f6dfa65741bd73618193d66ec1fcb96c4775",
+      "kind": "runtime_probe"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b2.probe.json",
+      "sha256": "ed35ccc46c9158474344904f132705c45948052ca4f5a781e6b97ec3e39d5cec",
+      "kind": "runtime_probe"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b3.probe.json",
+      "sha256": "9fb2f18ea05f88539a342a24ec71596f8fc82376edc93b4c371f9c0569a1cee8",
+      "kind": "runtime_probe"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b4.probe.json",
+      "sha256": "b7b21767034a6b74271ab170b9ebdca40dff084dc995b2ef408c08e6da42162b",
+      "kind": "runtime_probe"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b5.probe.json",
+      "sha256": "2e9068835be2c3cd11e97e4c0c90d9823fef94463bbac5ef5f83c23ab8678218",
+      "kind": "runtime_probe"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b1.probe.json",
+      "sha256": "bb449c1b9a276b8e7dce0abe90b3d70b63fbbb1855c43b62213fd2d12b0edfb7",
+      "kind": "runtime_probe"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b2.probe.json",
+      "sha256": "0e9fcf40e665f2cd4f8978052ad089ccc94340fba18ff36f5776f1b5fd3664df",
+      "kind": "runtime_probe"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b3.probe.json",
+      "sha256": "f3d4a4c5d49d512770b0f90dc6dd565e1943da9ef0af7dfa114a52ffa8a81537",
+      "kind": "runtime_probe"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b4.probe.json",
+      "sha256": "084092f2d34f2cb95a166195c5d71c3b0928660570dbf46c38b079ac669952fa",
+      "kind": "runtime_probe"
+    },
+    {
+      "path": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b5.probe.json",
+      "sha256": "1f505c7af05720b4d69401adb16e67c59e06c922c9782025c6782afe5ef55a36",
+      "kind": "runtime_probe"
+    }
+  ],
+  "runs": [
+    {
+      "run_id": "sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b1",
+      "run_metadata": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b1.meta.json",
+      "measurement_class": "constrained",
+      "scheduler_policy": "adaptive",
+      "queue_capacity": "2",
+      "scheduler_params": "capacity=2;deadline_ms=80.0;margin_ms=0.0;overflow=evict_oldest;overload_threshold=1.0;quantile=0.9;window=32"
+    },
+    {
+      "run_id": "sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b2",
+      "run_metadata": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b2.meta.json",
+      "measurement_class": "constrained",
+      "scheduler_policy": "adaptive",
+      "queue_capacity": "2",
+      "scheduler_params": "capacity=2;deadline_ms=80.0;margin_ms=0.0;overflow=evict_oldest;overload_threshold=1.0;quantile=0.9;window=32"
+    },
+    {
+      "run_id": "sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b3",
+      "run_metadata": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b3.meta.json",
+      "measurement_class": "constrained",
+      "scheduler_policy": "adaptive",
+      "queue_capacity": "2",
+      "scheduler_params": "capacity=2;deadline_ms=80.0;margin_ms=0.0;overflow=evict_oldest;overload_threshold=1.0;quantile=0.9;window=32"
+    },
+    {
+      "run_id": "sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b4",
+      "run_metadata": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b4.meta.json",
+      "measurement_class": "constrained",
+      "scheduler_policy": "adaptive",
+      "queue_capacity": "2",
+      "scheduler_params": "capacity=2;deadline_ms=80.0;margin_ms=0.0;overflow=evict_oldest;overload_threshold=1.0;quantile=0.9;window=32"
+    },
+    {
+      "run_id": "sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b5",
+      "run_metadata": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_adaptive_c2_q10_d0_sensitivity_s20_d80_c2_b5.meta.json",
+      "measurement_class": "constrained",
+      "scheduler_policy": "adaptive",
+      "queue_capacity": "2",
+      "scheduler_params": "capacity=2;deadline_ms=80.0;margin_ms=0.0;overflow=evict_oldest;overload_threshold=1.0;quantile=0.9;window=32"
+    },
+    {
+      "run_id": "sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b1",
+      "run_metadata": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b1.meta.json",
+      "measurement_class": "constrained",
+      "scheduler_policy": "deadline_guard",
+      "queue_capacity": "2",
+      "scheduler_params": "capacity=2;deadline_ms=80.0;margin_ms=0.0;overflow=evict_oldest;quantile=0.9;window=32"
+    },
+    {
+      "run_id": "sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b2",
+      "run_metadata": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b2.meta.json",
+      "measurement_class": "constrained",
+      "scheduler_policy": "deadline_guard",
+      "queue_capacity": "2",
+      "scheduler_params": "capacity=2;deadline_ms=80.0;margin_ms=0.0;overflow=evict_oldest;quantile=0.9;window=32"
+    },
+    {
+      "run_id": "sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b3",
+      "run_metadata": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b3.meta.json",
+      "measurement_class": "constrained",
+      "scheduler_policy": "deadline_guard",
+      "queue_capacity": "2",
+      "scheduler_params": "capacity=2;deadline_ms=80.0;margin_ms=0.0;overflow=evict_oldest;quantile=0.9;window=32"
+    },
+    {
+      "run_id": "sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b4",
+      "run_metadata": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b4.meta.json",
+      "measurement_class": "constrained",
+      "scheduler_policy": "deadline_guard",
+      "queue_capacity": "2",
+      "scheduler_params": "capacity=2;deadline_ms=80.0;margin_ms=0.0;overflow=evict_oldest;quantile=0.9;window=32"
+    },
+    {
+      "run_id": "sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b5",
+      "run_metadata": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_guard_c2_q10_d0_sensitivity_s20_d80_c2_b5.meta.json",
+      "measurement_class": "constrained",
+      "scheduler_policy": "deadline_guard",
+      "queue_capacity": "2",
+      "scheduler_params": "capacity=2;deadline_ms=80.0;margin_ms=0.0;overflow=evict_oldest;quantile=0.9;window=32"
+    },
+    {
+      "run_id": "sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b1",
+      "run_metadata": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b1.meta.json",
+      "measurement_class": "constrained",
+      "scheduler_policy": "latest_frame",
+      "queue_capacity": "1",
+      "scheduler_params": "capacity=1"
+    },
+    {
+      "run_id": "sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b2",
+      "run_metadata": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b2.meta.json",
+      "measurement_class": "constrained",
+      "scheduler_policy": "latest_frame",
+      "queue_capacity": "1",
+      "scheduler_params": "capacity=1"
+    },
+    {
+      "run_id": "sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b3",
+      "run_metadata": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b3.meta.json",
+      "measurement_class": "constrained",
+      "scheduler_policy": "latest_frame",
+      "queue_capacity": "1",
+      "scheduler_params": "capacity=1"
+    },
+    {
+      "run_id": "sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b4",
+      "run_metadata": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b4.meta.json",
+      "measurement_class": "constrained",
+      "scheduler_policy": "latest_frame",
+      "queue_capacity": "1",
+      "scheduler_params": "capacity=1"
+    },
+    {
+      "run_id": "sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b5",
+      "run_metadata": "../../../raw/ros2_sensitivity_20261202/s20_d80_c2/sched_sweep_mobilevit_s_normal_20fps_latest_q10_d0_sensitivity_s20_d80_c2_b5.meta.json",
+      "measurement_class": "constrained",
+      "scheduler_policy": "latest_frame",
+      "queue_capacity": "1",
+      "scheduler_params": "capacity=1"
+    }
+  ]
+}

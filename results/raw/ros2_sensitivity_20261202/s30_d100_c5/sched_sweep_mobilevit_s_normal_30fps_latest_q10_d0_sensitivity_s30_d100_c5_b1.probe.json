@@ -1,0 +1,103 @@
+{
+  "cgroup": "/sys/fs/cgroup/user.slice/user-1007.slice/user@1007.service/app.slice/run-r39f74a0fbe304ead80a03b3ce5247c1d.scope",
+  "cgroup_usage": {
+    "cpu_usage_usec_at_end": 215112316,
+    "max_memory_current_mb": 396.9,
+    "max_swap_current_bytes": 0,
+    "memory_peak_mb": 404.3
+  },
+  "dds": {
+    "expect_shm_only": true,
+    "expected_segment_bytes": 16777216,
+    "max_udp_sockets": {
+      "detector": 0,
+      "publisher": 0
+    },
+    "reasons": [],
+    "shm_segment_sizes": [
+      52400,
+      16802336
+    ],
+    "verified": true
+  },
+  "ended_at": 1796150127.8361273,
+  "host": {
+    "loadavg_1m_max": 2.9,
+    "loadavg_1m_min": 2.44,
+    "udp_snmp_delta": {
+      "InDatagrams": 117,
+      "InErrors": 0,
+      "RcvbufErrors": 0
+    },
+    "watched_cpus_busy_pct": {
+      "12": 59.74,
+      "13": 0.11,
+      "14": 51.11,
+      "15": 0.0
+    }
+  },
+  "interval_s": 1.0,
+  "nodes": {
+    "detector": {
+      "avg_cpu_percent_sampled": 101.53,
+      "cpus_allowed": [
+        "12,14"
+      ],
+      "max_rss_mb": 448.9,
+      "max_threads": 11,
+      "max_udp_sockets": 0,
+      "nice": [
+        10
+      ],
+      "pid": 4072570,
+      "samples": 64,
+      "shm_segment_sizes": [
+        52400,
+        16802336
+      ],
+      "shm_segments": [
+        "/dev/shm/fastrtps_2f80b01f86ac5410",
+        "/dev/shm/fastrtps_e647e205ef661f84",
+        "/dev/shm/fastrtps_port29150",
+        "/dev/shm/fastrtps_port29162",
+        "/dev/shm/fastrtps_port29163",
+        "/dev/shm/fastrtps_port29164",
+        "/dev/shm/fastrtps_port29165"
+      ]
+    },
+    "publisher": {
+      "avg_cpu_percent_sampled": 8.01,
+      "cpus_allowed": [
+        "12,14"
+      ],
+      "max_rss_mb": 120.5,
+      "max_threads": 10,
+      "max_udp_sockets": 0,
+      "nice": [
+        10
+      ],
+      "pid": 4072568,
+      "samples": 64,
+      "shm_segment_sizes": [
+        52400,
+        16802336
+      ],
+      "shm_segments": [
+        "/dev/shm/fastrtps_2f80b01f86ac5410",
+        "/dev/shm/fastrtps_e647e205ef661f84",
+        "/dev/shm/fastrtps_port29150",
+        "/dev/shm/fastrtps_port29162",
+        "/dev/shm/fastrtps_port29163",
+        "/dev/shm/fastrtps_port29164",
+        "/dev/shm/fastrtps_port29165"
+      ]
+    }
+  },
+  "probe_cpus_allowed": [
+    12,
+    14
+  ],
+  "run_id": "sched_sweep_mobilevit_s_normal_30fps_latest_q10_d0_sensitivity_s30_d100_c5_b1",
+  "schema": "ros2_runtime_probe/v1",
+  "started_at": 1796150062.4478219
+}
