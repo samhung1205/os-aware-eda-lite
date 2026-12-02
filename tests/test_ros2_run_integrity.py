@@ -7,6 +7,7 @@ Covers the detector logger helpers, the sweep scripts (with fake ``ros2`` and
 import ast
 import csv
 import importlib.util
+import json
 import os
 import shutil
 import stat
@@ -24,6 +25,7 @@ from src.ros2_runtime.analyze_runtime import (
     write_runtime_svgs,
 )
 from src.ros2_runtime.build_os_profiles import build_os_profile_payload
+from src.ros2_uav_pipeline.mobilevit_uav_pipeline.dataset import fingerprint
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -315,12 +317,16 @@ class SweepScriptRunIdTest(unittest.TestCase):
             path.chmod(path.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
         self.results_dir = root / "raw"
         self.log = root / "ros2_calls.log"
+        self.images = root / "images"
+        self.images.mkdir()
+        (self.images / "input.jpg").write_bytes(b"stand-in image for mocked publisher")
 
     def _run(self, script, extra_env, run_tag=None):
         env = {
             **os.environ,
             "PATH": f"{self.bin_dir}{os.pathsep}{os.environ.get('PATH', '')}",
             "RESULTS_DIR": str(self.results_dir),
+            "DATASET_PATH": str(self.images),
             "RUN_SECONDS": "1",
             "ROS2_SETUP": "",
             "MODEL_NAME": "mobilevit_xxs",
@@ -412,6 +418,24 @@ class SweepScriptRunIdTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, describe_failure(result, 0))
         self.assertIn("到時正常結束", result.stdout)
         self.assertIn("warmup_frames:=3", self.log.read_text(encoding="utf-8"))
+        metadata = json.loads(next(self.results_dir.glob("*.meta.json")).read_text(encoding="utf-8"))
+        self.assertEqual(metadata["dataset"], fingerprint(self.images))
+
+    def test_missing_dataset_fails_before_ros_launch(self):
+        result = self._run("run_fps_sweep.sh", {"DATASET_PATH": str(self.images / "missing")})
+        self.assertEqual(result.returncode, 2, describe_failure(result, 2))
+        self.assertIn("No .jpg images found", result.stderr)
+        self.assertFalse(self.log.exists())
+
+    def test_input_digest_tracks_filenames_and_contents(self):
+        original = self.images / "input.jpg"
+        digest = fingerprint(self.images)["sha256"]
+        renamed = original.rename(self.images / "renamed.jpg")
+        self.assertNotEqual(fingerprint(self.images)["sha256"], digest)
+        renamed.rename(original)
+        self.assertEqual(fingerprint(self.images)["sha256"], digest)
+        original.write_bytes(b"different")
+        self.assertNotEqual(fingerprint(self.images)["sha256"], digest)
 
     def test_invalid_run_tag_is_rejected_before_launch(self):
         result = self._run("run_fps_sweep.sh", {"FPS_VALUES": "5"}, run_tag="bad tag/..")

@@ -1,0 +1,67 @@
+{
+  "schema": "eda_lite_simulation_provenance/v1",
+  "generator": "src.eda_lite.run_simulation",
+  "git": {
+    "commit": "c316a15a880f219a7b4f1b236372ae4e05d43492",
+    "dirty": true
+  },
+  "output": {
+    "path": "eda_lite_mobilevit_s_runtime_aware_verified.csv",
+    "sha256": "f044b7c2553e436b17fc5ae0d98645fcaeec9fc1817ae0ab1ad7478b44048e90"
+  },
+  "config": {
+    "path": "../../experiments/eda_lite/mobilevit_runtime_aware_sweep.json",
+    "sha256": "25f1f445a0dbd6bf81f99f9f1bfdd21c8a85c03754a14dcec983a85450cbcd6d"
+  },
+  "model_profiles": [
+    {
+      "path": "../../data/model_profiles/mobilevit_s_simplified.json",
+      "sha256": "b936077c050c1ad5620922d8051c5aaea0620dbd0092fe43edfd2c656e8c7539"
+    }
+  ],
+  "os_profile_file": {
+    "path": "../../experiments/eda_lite/runtime_os_profiles.json",
+    "sha256": "86b2ad2ea3a2fa9018e3d686d7d258a038491b70abbdf353b01a6a4cab048f93",
+    "provenance_status": "verified",
+    "unverified_reasons": []
+  },
+  "rows": 396,
+  "rows_by_os_profile_provenance": {
+    "verified": 396
+  },
+  "os_profiles": [
+    "measured_fps_sweep_mobilevit_s_10_0fps_q5_d0_normal",
+    "measured_fps_sweep_mobilevit_s_10_0fps_q5_d0_normal_2",
+    "measured_fps_sweep_mobilevit_s_10_0fps_q5_d0_normal_3",
+    "measured_fps_sweep_mobilevit_s_20_0fps_q5_d0_normal",
+    "measured_fps_sweep_mobilevit_s_20_0fps_q5_d0_normal_2",
+    "measured_fps_sweep_mobilevit_s_20_0fps_q5_d0_normal_3",
+    "measured_fps_sweep_mobilevit_s_30_0fps_q5_d0_normal",
+    "measured_fps_sweep_mobilevit_s_30_0fps_q5_d0_normal_2",
+    "measured_fps_sweep_mobilevit_s_30_0fps_q5_d0_normal_3",
+    "measured_fps_sweep_mobilevit_s_5_0fps_q5_d0_normal",
+    "measured_fps_sweep_mobilevit_s_5_0fps_q5_d0_normal_2",
+    "measured_fps_sweep_mobilevit_s_5_0fps_q5_d0_normal_3",
+    "measured_overload_sweep_mobilevit_s_20_0fps_q5_d0_normal",
+    "measured_overload_sweep_mobilevit_s_20_0fps_q5_d0_normal_2",
+    "measured_overload_sweep_mobilevit_s_20_0fps_q5_d0_normal_3",
+    "measured_overload_sweep_mobilevit_s_20_0fps_q5_d150_normal",
+    "measured_overload_sweep_mobilevit_s_20_0fps_q5_d150_normal_2",
+    "measured_overload_sweep_mobilevit_s_20_0fps_q5_d150_normal_3",
+    "measured_overload_sweep_mobilevit_s_20_0fps_q5_d30_normal",
+    "measured_overload_sweep_mobilevit_s_20_0fps_q5_d30_normal_2",
+    "measured_overload_sweep_mobilevit_s_20_0fps_q5_d30_normal_3",
+    "measured_overload_sweep_mobilevit_s_20_0fps_q5_d80_normal",
+    "measured_overload_sweep_mobilevit_s_20_0fps_q5_d80_normal_2",
+    "measured_overload_sweep_mobilevit_s_20_0fps_q5_d80_normal_3",
+    "measured_qos_sweep_mobilevit_s_20_0fps_q10_d0_normal",
+    "measured_qos_sweep_mobilevit_s_20_0fps_q10_d0_normal_2",
+    "measured_qos_sweep_mobilevit_s_20_0fps_q10_d0_normal_3",
+    "measured_qos_sweep_mobilevit_s_20_0fps_q1_d0_normal",
+    "measured_qos_sweep_mobilevit_s_20_0fps_q1_d0_normal_2",
+    "measured_qos_sweep_mobilevit_s_20_0fps_q1_d0_normal_3",
+    "measured_qos_sweep_mobilevit_s_20_0fps_q5_d0_normal",
+    "measured_qos_sweep_mobilevit_s_20_0fps_q5_d0_normal_2",
+    "measured_qos_sweep_mobilevit_s_20_0fps_q5_d0_normal_3"
+  ]
+}

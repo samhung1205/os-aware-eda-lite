@@ -284,22 +284,24 @@ class RepositoryProvenanceTest(unittest.TestCase):
         self.assertEqual(select_profiles_for_model(["pure", "a"], {"a": None}, "m", None, False),
                          ["pure", "a"])
 
-    def test_default_config_uses_example_profiles(self):
+    def test_default_config_uses_verified_profiles(self):
         rows = run_simulation_with_config(XXS, _cfg(DEFAULT_CFG))
-        self.assertEqual({r["os_profile_provenance"] for r in rows}, {"example"})
+        self.assertEqual({r["os_profile_provenance"] for r in rows}, {"verified"})
         self.assertEqual(assess_os_profile_payload(read_json(EDA / "runtime_os_profiles.example.json"),
                                                    EDA / "runtime_os_profiles.example.json")[0], "example")
 
     def test_tracked_runtime_aware_csv_matches_regeneration(self):
-        tracked = REPO / "results/csv/eda_lite_mobilevit_runtime_aware_sweep.csv"
-        with tracked.open(encoding="utf-8", newline="") as file:
-            tracked_rows = list(csv.DictReader(file))
-        regen = run_simulation_with_config(XXS, _cfg(DEFAULT_CFG))
-        self.assertEqual(len(tracked_rows), len(regen))
-        for old, new in zip(tracked_rows, regen):
-            for field in ("os_profile", "scheduler", "sram_kb", "subgraphs", "os_aware_total_cost",
-                          "os_profile_provenance"):
-                self.assertEqual(old[field], str(new[field]), field)
+        for model, name in (
+            ("xxs", "eda_lite_mobilevit_runtime_aware_sweep.csv"),
+            ("s", "eda_lite_mobilevit_s_runtime_aware_verified.csv"),
+        ):
+            with self.subTest(model=model):
+                tracked = REPO / "results/csv" / name
+                with tracked.open(encoding="utf-8", newline="") as file:
+                    tracked_rows = list(csv.DictReader(file))
+                regen = run_simulation_with_config(
+                    REPO / f"data/model_profiles/mobilevit_{model}_simplified.json", _cfg(DEFAULT_CFG))
+                self.assertEqual(tracked_rows, [{key: str(value) for key, value in row.items()} for row in regen])
 
 
 class CalibrationTest(unittest.TestCase):

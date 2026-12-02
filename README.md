@@ -71,7 +71,7 @@
 git clone <repo-url> os-aware-eda-lite     # 請用完整 clone，不要 --depth 1（原因見 FAQ）
 cd os-aware-eda-lite
 
-python3 -m unittest discover -s tests                      # 1. 跑測試：270 tests（ROS 2 部分以 mock 進行）
+python3 -m unittest discover -s tests                      # 1. 跑標準函式庫測試，含 ROS 2 mock
 python3 scripts/check_runtime_provenance.py                # 2. Phase 2 baseline 資料驗證 → VERIFIED
 python3 scripts/check_phase3_provenance.py --expect-runs 102   # 3. Phase 3 A/B 資料驗證 → VERIFIED
 bash scripts/serve_dashboard.sh                            # 4. 開啟 Dashboard（127.0.0.1:8765）
@@ -230,7 +230,9 @@ CSV 含多個模型時，**一定要加 `--plot-model`**，避免把不同模型
 | `experiments/eda_lite/mobilevit_profile_sweep.json` | XXS vs S 比較 |
 | `experiments/eda_lite/mobilevit_sram_sweep.json` | 單一 profile 的 SRAM / scheduler / OS profile sweep |
 | `experiments/eda_lite/mobilevit_sensitivity_sweep.json` | SRAM 128–2048 KB × 模擬 deadline × 內建 profile，四種 scheduler |
-| `experiments/eda_lite/mobilevit_runtime_aware_sweep.json` | 從外部 JSON 讀 OS profile（預設是 **example** 檔，不是量測資料） |
+| `experiments/eda_lite/mobilevit_runtime_aware_sweep.json` | 讀取 Phase 2 的 75 個已驗證 runtime profiles，依模型選用對應的 profiles |
+
+已產生的 runtime-aware 模擬輸出為 [MobileViT-XXS](results/csv/eda_lite_mobilevit_runtime_aware_sweep.csv) 和 [MobileViT-S](results/csv/eda_lite_mobilevit_s_runtime_aware_verified.csv)。兩個 CSV 隨附 provenance sidecars。重跑方式見 [參考手冊](docs/REFERENCE.md)。
 
 ### 5.5 輸出欄位怎麼讀
 
@@ -299,12 +301,15 @@ export FASTRTPS_DEFAULT_PROFILES_FILE="$PWD/experiments/ros2/fastdds_shm_large.x
 | 單一 sweep | `bash experiments/ros2/run_fps_sweep.sh`、`run_qos_sweep.sh`、`run_overload_sweep.sh` |
 | 單一條件下比較所有 policy | `SWEEPS=sched bash scripts/run_baseline_experiments.sh` |
 | 正式交錯式 A/B benchmark | `bash experiments/ros2/run_sched_formal.sh` |
+| Linux ROS 2 整合測試 | `bash scripts/run_ros2_smoke.sh` |
+| Deadline × queue 容量敏感度 | `bash experiments/ros2/run_sched_sensitivity.sh` |
 | 只印出計畫不執行 | 在 pilot / formal driver 前加 `DRY_RUN=1` |
 
 注意事項：
 
 - 腳本**不會**執行 `sudo` 或修改 sysctl；資源限制無法讀回驗證時，run 會在啟動前失敗。
 - 每個 run 寫獨立的 `<run_id>.csv`，不會覆寫或附加到既有資料；失敗的 run 會被改名為 `*.failed`。
+- 新的量測在啟動 launch 前記錄 JPEG 檔名順序和內容的 SHA-256 摘要。找不到影像時停止，發布時遇到無法讀取的影像也會結束 run。
 - 正式 driver 在每個 block 前要求 git tree 乾淨（否則 exit 3），並等待主機負載降低（`host_load_gate`，逾時 exit 4）。
 
 完整的環境變數與參數：[`experiments/ros2/README.md`](experiments/ros2/README.md)、[`docs/REFERENCE.md`](docs/REFERENCE.md)。
@@ -357,7 +362,7 @@ python3 scripts/check_table_regeneration.py
 ## 8. 測試與 CI
 
 ```bash
-python3 -m unittest discover -s tests     # 270 tests，stdlib only
+python3 -m unittest discover -s tests     # stdlib only
 bash scripts/ci_checks.sh all             # 與 GitHub Actions 完全相同的檢查
 ```
 
@@ -372,7 +377,7 @@ bash scripts/ci_checks.sh all             # 與 GitHub Actions 完全相同的�
 | `dashboard` | Dashboard bundle 是否為最新 |
 | `repeat [N]` | 連續跑 N 次測試（預設 5） |
 
-CI（`.github/workflows/ci.yml`）在 Python 3.10–3.13 上執行上述檢查，不安裝 ROS 2。
+CI（`.github/workflows/ci.yml`）在 Python 3.10–3.13 上執行上述標準函式庫檢查，另有 Linux Humble 整合測試，實際啟動兩個節點、驗證逐幀記錄，並測試損壞的 JPEG。
 
 ### 8.1 GitHub Pages 自動發布
 
@@ -415,7 +420,7 @@ report/                  各階段的詳細結果報告、final report 草稿、
 ## 10. 常見問題（FAQ）
 
 **Q：`check_phase3_provenance.py` 回報 `BROKEN`，但我什麼都沒改？**
-A：這個 gate 會確認量測時的 commit `7f0f160` 是 `HEAD` 的祖先，且 runtime 程式碼之後沒有變動。請使用完整 clone（不要 `--depth 1`）；合併此歷史時不要 squash 或 rebase。
+A：這個 gate 會確認封存的 102 次量測都來自原始 commit `7f0f160`，並檢查該 commit 是 `HEAD` 的祖先。請使用完整 clone（不要 `--depth 1`），並保留量測 commit 的歷史。
 
 **Q：`serve_dashboard.sh` 說資料不是最新？**
 A：執行 `python3 -m src.dashboard.build_data` 重建，然後提交 `dashboard/data/`（CI 會檢查）。

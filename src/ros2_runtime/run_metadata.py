@@ -47,6 +47,7 @@ from src.provenance import (
     sha256_file,
     write_json,
 )
+from src.ros2_uav_pipeline.mobilevit_uav_pipeline.dataset import fingerprint
 
 SCHEMA = "ros2_run_metadata/v1"
 EXIT_LIMITS_NOT_APPLIED = 3
@@ -297,6 +298,8 @@ def collect_run_metadata(
     }
     effective = effective if effective is not None else read_effective_limits()
     applied, measurement_class = classify_limits(requested, effective)
+    experiment = dict(params or {})
+    dataset = {"dataset": fingerprint(experiment["dataset_path"])} if "dataset_path" in experiment else {}
     return {
         "schema": SCHEMA,
         "run_id": run_id,
@@ -308,7 +311,7 @@ def collect_run_metadata(
         "packages": {name: _package_version(name) for name in PACKAGES},
         "ros2": {name: os.environ.get(name) for name in ROS_ENV_VARS},
         "dds_profile": dds_profile_info(),
-        "process": {"nice": os.nice(0) if hasattr(os, "nice") else None},
+        "process": {"nice": os.getpriority(os.PRIO_PROCESS, 0) if hasattr(os, "getpriority") else None},
         "qos": NODE_QOS,
         "network_sysctl": {f"net.core.{name}": _read_int(Path("/proc/sys/net/core") / name) for name in NET_SYSCTLS},
         "transport_note": TRANSPORT_NOTE,
@@ -319,7 +322,8 @@ def collect_run_metadata(
             "applied": applied,
             "measurement_class": measurement_class,
         },
-        "experiment": dict(params or {}),
+        "experiment": experiment,
+        **dataset,
     }
 
 
@@ -409,13 +413,17 @@ def main(argv: list[str] | None = None) -> int:
     if output.exists():
         print(f"錯誤：{output} 已存在，拒絕覆寫 run metadata。", file=sys.stderr)
         return 1
-    payload = collect_run_metadata(
-        run_id=args.run_id,
-        resource_profile=args.resource_profile,
-        requested_cpus=args.requested_cpus,
-        requested_memory_max=args.requested_memory_max,
-        params=_parse_params(args.param),
-    )
+    try:
+        payload = collect_run_metadata(
+            run_id=args.run_id,
+            resource_profile=args.resource_profile,
+            requested_cpus=args.requested_cpus,
+            requested_memory_max=args.requested_memory_max,
+            params=_parse_params(args.param),
+        )
+    except (OSError, ValueError) as exc:
+        print(f"錯誤：無法收集 run metadata：{exc}", file=sys.stderr)
+        return 2
     write_json(output, payload)
     limits = payload["resource_limits"]
     print(f"run metadata: {output} measurement_class={limits['measurement_class']} applied={limits['applied']}")

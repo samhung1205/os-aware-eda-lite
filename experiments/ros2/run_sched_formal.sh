@@ -6,6 +6,7 @@
 #
 # FORMAL_CONDITIONS: space-separated "name|model|input_fps|fake_delay_ms|fps_schedule|blocks"
 #   (fps_schedule may be "-" = fixed rate; see run_sched_sweep.sh FPS_SCHEDULE).
+# Optional |deadline_ms|queue_capacity columns split output by condition.
 # Schedule (deterministic, printed before anything runs):
 #   ROUNDS = max(blocks). A condition with b blocks runs in b rounds spread evenly over
 #   1..ROUNDS (b = ROUNDS -> every round; b = 3 of 5 -> rounds 1, 3, 5), so every condition
@@ -51,9 +52,24 @@ rotate() {  # rotate <n> <items...>
 read -r -a conditions <<< "$FORMAL_CONDITIONS"
 read -r -a arms <<< "$ARMS"
 rounds=0
+split_results=0
+condition_names=" "
 for c in "${conditions[@]}"; do
-  IFS='|' read -r _ _ _ _ _ b <<< "$c"
+  IFS='|' read -r name model fps delay schedule b deadline capacity extra <<< "$c"
+  if [[ ! "$name" =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ || "$condition_names" == *" $name "* ]]; then
+    echo "錯誤：無效或重複的 condition 名稱：$name" >&2
+    exit 2
+  fi
+  condition_names+="$name "
   [[ "$b" =~ ^[1-9][0-9]*$ ]] || { echo "錯誤：condition '$c' 的 blocks 不是正整數。" >&2; exit 2; }
+  if [[ -n "$deadline$capacity$extra" ]]; then
+    if [[ ! "$deadline" =~ ^[0-9]+([.][0-9]+)?$ || "$deadline" != *[1-9]* ||
+          ! "$capacity" =~ ^[1-9][0-9]*$ || -n "$extra" ]]; then
+      echo "錯誤：condition '$c' 需要正數 deadline 及正整數 queue capacity。" >&2
+      exit 2
+    fi
+    split_results=1
+  fi
   (( b > rounds )) && rounds=$b
 done
 
@@ -71,21 +87,34 @@ plan=()
 for ((r = 1; r <= rounds; r++)); do
   order=($(rotate $(((r - 1) % ${#conditions[@]})) "${conditions[@]}"))
   for c in "${order[@]}"; do
-    IFS='|' read -r name model fps delay schedule b <<< "$c"
+    IFS='|' read -r name model fps delay schedule b deadline capacity <<< "$c"
     k=$(in_round "$b" "$r") || continue
     idx=0; for ((i = 0; i < ${#conditions[@]}; i++)); do [[ "${conditions[$i]}" == "$c" ]] && idx=$i; done
-    plan+=("$r|$name|$k|$model|$fps|$delay|$schedule|$(rotate $(((r - 1 + idx) % ${#arms[@]})) "${arms[@]}")")
+    entry="$r|$name|$k|$model|$fps|$delay|$schedule|$(rotate $(((r - 1 + idx) % ${#arms[@]})) "${arms[@]}")"
+    if [[ "$split_results" == "1" ]]; then
+      entry+="|${deadline:-${DEADLINE_MS:-100}}|${capacity:-${QUEUE_CAPACITY:-5}}"
+    fi
+    plan+=("$entry")
   done
 done
 
-echo "Formal plan (round | condition | block | model | fps | delay | schedule | arm order),"
+if [[ "$split_results" == "1" ]]; then
+  echo "Formal plan (round | condition | block | model | fps | delay | schedule | arm order | deadline_ms | queue_capacity),"
+else
+  echo "Formal plan (round | condition | block | model | fps | delay | schedule | arm order),"
+fi
 echo "  RUN_SECONDS=${RUN_SECONDS}, RESULTS_DIR=${RESULTS_DIR}, ${#plan[@]} blocks x ${#arms[@]} arms:"
 printf '  %s\n' "${plan[@]}"
 [[ "$DRY_RUN" == "1" ]] && exit 0
 
 mkdir -p "$RESULTS_DIR"
 for entry in "${plan[@]}"; do
-  IFS='|' read -r r name k model fps delay schedule arm_order <<< "$entry"
+  IFS='|' read -r r name k model fps delay schedule arm_order deadline capacity <<< "$entry"
+  block_dir="$RESULTS_DIR"
+  if [[ "$split_results" == "1" ]]; then
+    block_dir="$RESULTS_DIR/$name"
+  fi
+  mkdir -p "$block_dir"
   if [[ -n "$(git status --porcelain --untracked-files=no)" ]]; then
     echo "錯誤：執行期間 git working tree 被修改；停止於 round ${r} ${name} block ${k} 之前。" >&2
     exit 3
@@ -93,7 +122,7 @@ for entry in "${plan[@]}"; do
   if [[ "$LOAD_GATE" == "1" ]]; then
     if ! "${PYTHON_BIN:-python3}" -m src.ros2_runtime.host_load_gate --cpus "${CPU_SET:?CPU_SET is required}" \
         --max-busy-pct "$LOAD_MAX_BUSY_PCT" --max-loadavg "$LOAD_MAX_LOADAVG" \
-        --max-wait-s "$LOAD_MAX_WAIT_S" --log "$RESULTS_DIR/load_gate.jsonl" \
+        --max-wait-s "$LOAD_MAX_WAIT_S" --log "$block_dir/load_gate.jsonl" \
         --label "${FORMAL_TAG}_${name}_b${k}"; then
       echo "錯誤：主機持續高負載，停止於 round ${r} ${name} block ${k} 之前（未量測）。" >&2
       exit 4
@@ -101,7 +130,9 @@ for entry in "${plan[@]}"; do
   fi
   [[ "$schedule" == "-" ]] && schedule=""
   echo "== $(date -Is) round ${r} ${name} block ${k} (${model} ${fps} FPS d${delay} ${schedule:-fixed}): ${arm_order}"
-  MODELS="$model" SWEEPS=sched INPUT_FPS="$fps" FAKE_DELAY_MS="$delay" FPS_SCHEDULE="$schedule" \
+  RESULTS_DIR="$block_dir" DEADLINE_MS="${deadline:-${DEADLINE_MS:-100}}" \
+    QUEUE_CAPACITY="${capacity:-${QUEUE_CAPACITY:-5}}" \
+    MODELS="$model" SWEEPS=sched INPUT_FPS="$fps" FAKE_DELAY_MS="$delay" FPS_SCHEDULE="$schedule" \
     SCHED_ARMS="$arm_order" RUN_TAG="${FORMAL_TAG}_${name}_b${k}" bash scripts/run_baseline_experiments.sh
 done
 echo "FORMAL_DONE $(date -Is)"

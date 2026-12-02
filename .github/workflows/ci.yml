@@ -1,8 +1,7 @@
 # CI for the stdlib-only parts of the project: EDA-Lite simulator, ROS 2 runtime analysis,
 # provenance tooling, shell-script syntax and the audit regression cases.
-# ROS 2 itself is NOT installed here: the ROS 2 nodes are covered by mock / integration tests
-# (fake ros2 + timeout binaries, stubbed launch modules). Every step is scripts/ci_checks.sh,
-# so `bash scripts/ci_checks.sh all` reproduces CI locally.
+# Run the stdlib checks locally with scripts/ci_checks.sh. The dedicated Humble job
+# exercises the actual publisher and inference nodes with scripts/run_ros2_smoke.sh.
 name: CI
 
 on:
@@ -50,7 +49,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           # Full history: the Phase 3 gate checks that the measurement commit (7f0f160) is an
-          # ancestor of HEAD and that runtime code is unchanged since; a shallow clone reports BROKEN.
+          # ancestor of HEAD; a shallow clone reports BROKEN.
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
@@ -63,6 +62,27 @@ jobs:
         run: bash scripts/ci_checks.sh provenance
       - name: Tables rebuild from raw runs; dashboard data bundle is current
         run: bash scripts/ci_checks.sh dashboard
+
+  ros2-smoke:
+    name: ROS 2 Humble integration
+    runs-on: ubuntu-latest
+    container: ros:humble-ros-base-jammy
+    timeout-minutes: 15
+    steps:
+      - name: Install ROS and system Python dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git python3-pip python3-opencv ros-humble-cv-bridge
+      - uses: actions/checkout@v4
+      - name: Install pinned model dependencies
+        run: |
+          python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1 torchvision==0.20.1
+          python3 -m pip install -r requirements-ros2.txt
+      - name: Exercise real ROS 2 launch and image accounting
+        shell: bash
+        run: |
+          source /opt/ros/humble/setup.bash
+          bash scripts/run_ros2_smoke.sh
 
   repeat:
     # Repeats the whole suite to surface intermittent failures (one unexplained error was

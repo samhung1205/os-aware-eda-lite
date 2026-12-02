@@ -7,11 +7,10 @@ Independent of ``check_runtime_provenance.py`` (Phase 2): a Phase 2 VERIFIED sta
 nothing about the Phase 3 data. Checks, for every run under ``--raw-dir``:
 
 1. files: detector CSV + ``.publisher.csv`` + ``.meta.json`` + ``.probe.json`` exist;
-2. code: ``git.dirty == false``; one ``git.commit`` for the whole dataset; that commit is
-   in this repository, is an ancestor of HEAD, and the runtime code
-   (``RUNTIME_PATHS``: nodes, launch, scheduler, sweep / driver scripts, metadata / probe /
-   load gate) is byte-identical between it and HEAD (so the committed code is the code
-   that produced the data);
+2. code: ``git.dirty == false``; one measurement commit that is an ancestor of HEAD.
+   The archived Phase 3 benchmark is pinned to its exact measurement commit.
+   For new datasets, the runtime code must still match HEAD and the dataset fingerprint
+   must be present and identical across the runs;
 3. controls identical across runs: ``measurement_class=constrained``, requested and
    effective CPUs / MemoryMax / MemorySwapMax, nice, ROS_DOMAIN_ID, RMW, DDS XML SHA-256,
    python / torch / timm versions, model weights, deadline, warm-up, run length,
@@ -33,6 +32,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -47,6 +47,8 @@ VERIFIED, BLOCKED, BROKEN = 0, 1, 2
 _LABEL = {VERIFIED: "VERIFIED", BLOCKED: "BLOCKED", BROKEN: "BROKEN"}
 
 RAW_DIR = "results/raw/ros2_phase3_formal"
+ARCHIVED_COMMIT = "7f0f160a73c888c0ee0e49b3ed3fce04845fd9cc"
+ARCHIVED_RUNS = 102
 SUMMARY = "results/csv/ros2_phase3_formal_summary.csv"
 MANIFESTS = (
     "results/csv/ros2_phase3_formal_arms.manifest.json",
@@ -56,6 +58,7 @@ RUNTIME_PATHS = (
     "src/ros2_uav_pipeline",
     "experiments/ros2/run_sched_sweep.sh",
     "experiments/ros2/run_sched_formal.sh",
+    "experiments/ros2/run_sched_sensitivity.sh",
     "experiments/ros2/run_common.sh",
     "experiments/ros2/fastdds_shm_large.xml",
     "scripts/run_baseline_experiments.sh",
@@ -113,6 +116,7 @@ def check(root: Path, raw_rel: str, summary_rel: str, manifests: list[str],
     blocked: list[str] = []
     broken: list[str] = []
     raw = root / raw_rel
+    archived = raw.resolve() == (root / RAW_DIR).resolve()
     detector = sorted(p for p in raw.glob("*.csv") if not p.name.endswith(".publisher.csv"))
     if not detector:
         blocked.append(f"no detector CSVs under {raw_rel}")
@@ -122,6 +126,8 @@ def check(root: Path, raw_rel: str, summary_rel: str, manifests: list[str],
                      + ", ".join(p.name for p in failed[:4]))
     if expect_runs is not None and len(detector) != expect_runs:
         broken.append(f"{len(detector)} runs under {raw_rel}, expected {expect_runs}")
+    if archived and detector and len(detector) != ARCHIVED_RUNS and expect_runs != ARCHIVED_RUNS:
+        broken.append(f"{raw_rel}: archived benchmark must have {ARCHIVED_RUNS} runs")
 
     metas: dict[str, dict] = {}
     for csv_path in detector:
@@ -163,10 +169,16 @@ def check(root: Path, raw_rel: str, summary_rel: str, manifests: list[str],
             broken.append(f"{len(commits)} different git commits in one dataset: {sorted(map(str, commits))}")
         else:
             commit = commits.pop()
-            if _git(root, "cat-file", "-e", f"{commit}^{{commit}}").returncode != 0:
+            if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
+                broken.append(f"invalid measurement commit: {commit!r}")
+            elif archived and commit != ARCHIVED_COMMIT:
+                broken.append(f"archived benchmark must use {ARCHIVED_COMMIT}, found {commit}")
+            elif _git(root, "cat-file", "-e", f"{commit}^{{commit}}").returncode != 0:
                 broken.append(f"commit {commit} is not in this repository")
             elif _git(root, "merge-base", "--is-ancestor", commit, "HEAD").returncode != 0:
                 broken.append(f"commit {commit} is not an ancestor of HEAD")
+            elif archived:
+                lines.append(f"OK      code: {len(metas)} runs at archived commit {commit[:9]} (dirty=false)")
             else:
                 diff = _git(root, "diff", "--name-only", commit, "HEAD", "--", *RUNTIME_PATHS)
                 changed = [p for p in diff.stdout.split() if p]
@@ -175,12 +187,21 @@ def check(root: Path, raw_rel: str, summary_rel: str, manifests: list[str],
                 else:
                     lines.append(f"OK      code: {len(metas)} runs at {commit[:9]} (dirty=false); runtime code "
                                  f"unchanged {commit[:9]}..HEAD")
-        for label, path in CONTROL_KEYS:
+        controls = CONTROL_KEYS
+        if not archived:
+            controls += (("dataset fingerprint", ("dataset",)),)
+            for run_id, meta in metas.items():
+                dataset = meta.get("dataset")
+                if (not isinstance(dataset, dict) or dataset.get("schema") != "ordered-jpeg-sha256-v1"
+                        or not re.fullmatch(r"[0-9a-f]{64}", str(dataset.get("sha256", "")))
+                        or type(dataset.get("image_count")) is not int or dataset["image_count"] < 1):
+                    broken.append(f"{run_id}: missing or invalid dataset fingerprint")
+        for label, path in controls:
             values = {json.dumps(_get(m, path), sort_keys=True) for m in metas.values()}
             if len(values) != 1:
                 broken.append(f"control '{label}' differs across runs: {sorted(values)[:4]}")
         if all(_get(m, ("resource_limits", "measurement_class")) == "constrained" for m in metas.values()):
-            lines.append(f"OK      controls: {len(CONTROL_KEYS)} keys identical across {len(metas)} runs, all constrained")
+            lines.append(f"OK      controls: {len(controls)} keys identical across {len(metas)} runs, all constrained")
         else:
             broken.append("not every run is measurement_class=constrained")
         app_depths = {(m.get("experiment") or {}).get("qos_depth") for m in metas.values()

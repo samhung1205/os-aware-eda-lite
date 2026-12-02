@@ -41,8 +41,8 @@ jobs:
       - name: Checkout repository (full history)
         uses: actions/checkout@v6
         with:
-          # The Phase 3 gate checks that the measurement commit (7f0f160) is an ancestor of HEAD
-          # and that runtime code is unchanged since; a shallow clone reports BROKEN.
+          # The Phase 3 gate checks that the archived measurement commit (7f0f160)
+          # is an ancestor of HEAD; a shallow clone reports BROKEN.
           fetch-depth: 0
 
       - name: Set up Python (standard library only)

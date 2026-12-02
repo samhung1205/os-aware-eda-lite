@@ -41,6 +41,12 @@ Each sweep point is one run: the scripts pass a unique `run_id` and write `$RESU
 
 A sweep point succeeds only if it was still running when `timeout` stopped it (exit 124) and the detector CSV has data rows. If the launch ends earlier (for example the detector fails at start-up; the launch file shuts down as soon as either node exits), the script stops with an error and renames that run's CSVs to `*.failed`. `WARMUP_FRAMES` (default 10) marks the first processed frames of every run as warm-up.
 
+Before launch, metadata records `dataset.image_count` and `dataset.sha256`, calculated from the sorted JPEG filenames and their individual SHA-256 digests. Keep the input directory fixed throughout a session. Missing inputs abort metadata collection, and a JPEG that cannot be decoded ends the publisher and invalidates the run.
+
+### Linux integration smoke
+
+Activate the ROS 2 Humble environment and run `bash scripts/run_ros2_smoke.sh` from the repository root. It generates four small JPEGs in a temporary directory, starts the real nodes under Legacy and Deadline-Guard, and checks publisher accounting, inference timings and the recorded dataset fingerprint. It also sends a corrupt fixture through the launch path to verify failure handling. The smoke uses disposable logs and the default middleware transport without benchmark resource limits. CI runs the same test in the [official Humble image](https://github.com/docker-library/official-images/blob/master/library/ros).
+
 Before each launch the scripts write `$RESULTS_DIR/<run_id>.meta.json` (`python3 -m src.ros2_runtime.run_metadata`, run from the repository root): git commit, OS/kernel, CPU, Python/torch versions, `ROS_DISTRO` / `RMW_IMPLEMENTATION` / DDS transport variables, node QoS, `net.core.*` buffers as read, the experiment parameters, and requested (`REQUESTED_CPUS`, `REQUESTED_MEMORY_MAX`) vs effective limits with a `measurement_class`. A run whose requested limits cannot be verified fails before launch unless `ALLOW_UNVERIFIED_LIMITS=1`.
 
 The scripts never run `sudo` or change sysctls, cgroups or conda/RoboStack setup. Do not report generated CSVs as measured runtime data unless they came from a real ROS2 run and `python3 scripts/check_runtime_provenance.py` reports `VERIFIED`.
@@ -68,5 +74,20 @@ Runtime verification (Phase 2 / Batch 2): every launch is accompanied by `python
 
 - New arm `deadline_guard` (label `guard_c<C>_q<D>`): `adaptive` without the utilisation switch (ablation).
 - `FPS_SCHEDULE="<fps>@<s>,..."` (optional) makes the publisher change its rate from frame 0; the run gets `scenario=sched_dynamic` and a `dyn...` rate label in the run_id, and `fps_schedule` is recorded in meta.json. Empty = unchanged fixed-rate mode.
-- `run_sched_formal.sh`: `FORMAL_CONDITIONS` = `name|model|fps|delay|schedule|blocks` items (default S 20 FPS × 5 blocks; S 10, S 30, XXS 30 FPS + 25 ms delay, S 10→20→10 × 3 blocks), `SCHED_ARMS` (default all six arms), `RUN_SECONDS` (default 65), `RESULTS_DIR` (default `results/raw/ros2_phase3_formal`). Before every block: clean git tree (exit 3) and `host_load_gate` (`LOAD_MAX_BUSY_PCT` 15, `LOAD_MAX_LOADAVG` 6, `LOAD_MAX_WAIT_S` 1800; exit 4 when the host stays busy). Gate decisions go to `$RESULTS_DIR/load_gate.jsonl`.
+- `run_sched_formal.sh`: `FORMAL_CONDITIONS` = `name|model|fps|delay|schedule|blocks` items (default S 20 FPS × 5 blocks; S 10, S 30, XXS 30 FPS + 25 ms delay, S 10→20→10 × 3 blocks), `SCHED_ARMS` (default all six arms), `RUN_SECONDS` (default 65), `RESULTS_DIR` (default `results/raw/ros2_phase3_formal`). Optional `|deadline_ms|queue_capacity` columns separate raw outputs and gate logs by condition. Before every block the driver checks for a clean git tree and calls `host_load_gate` (`LOAD_MAX_BUSY_PCT` 15, `LOAD_MAX_LOADAVG` 6, `LOAD_MAX_WAIT_S` 1800).
+
+### Deadline and queue capacity sensitivity
+
+The follow-up design uses MobileViT-S at 20 FPS with deadlines of 80, 100 and 130 ms crossed with capacities of 2, 5 and 10. It includes 18 and 30 FPS at 100 ms and capacity 5 to bracket the 20 FPS case. Each of the nine primary cells has five blocks. The two extra FPS cells have three blocks each. Every block runs Latest-Frame, Deadline-Guard and Adaptive in a rotating order, for 153 runs (about 2 h 46 min at 65 s each, plus load-gate time). Latest-Frame always has an effective capacity of one and serves as the reference at every setting.
+
+```bash
+DRY_RUN=1 bash experiments/ros2/run_sched_sensitivity.sh
+
+# On a benchmark host with a clean committed checkout and the ROS environment active.
+# Set BENCH_CPUS to two allowed, idle CPU IDs on this host.
+CPU_SET="${BENCH_CPUS:?}" RESULTS_DIR="/tmp/os-aware-$(date +%Y%m%d)-session1" \
+  bash experiments/ros2/run_sched_sensitivity.sh
+```
+
+Use a fresh output directory per host and date. For a replication, keep the input fingerprint and arm settings fixed and record a separate session. The script writes `plan.log`, raw logs under each condition, and `tables/<condition>/{summary,runs,arms,paired}.csv` with manifests. It runs the provenance gate for each condition and checks that all cells used the same input fingerprint. Compare per-cell paired changes in effective miss and on-time FPS for Guard vs Latest and Adaptive vs Guard. Report the host/date results separately and use the 20 FPS, 100 ms, capacity-5 cell to check replication of the original finding.
 

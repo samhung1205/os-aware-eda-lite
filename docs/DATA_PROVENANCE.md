@@ -57,11 +57,11 @@ results/raw/{ros2,ros2_phase3_formal}/<run_id>.{csv,publisher.csv,meta.json,prob
 | Gate | 範圍 | 檢查內容 |
 |---|---|---|
 | `scripts/check_runtime_provenance.py` | Phase 2 baseline（`results/raw/ros2/`） | raw → summary → OS profiles → simulation 的 hash 鏈 |
-| `scripts/check_phase3_provenance.py` | Phase 3 formal（`results/raw/ros2_phase3_formal/`） | `git.dirty=false`、單一量測 commit 且 runtime 程式碼到 `HEAD` 未變、25 項控制變因一致、DDS probe、完整 blocks、summary 與 aggregate manifest |
+| `scripts/check_phase3_provenance.py` | Phase 3 formal（`results/raw/ros2_phase3_formal/`） | 原始量測 commit `7f0f160`、102 次 clean run、25 項控制變因一致、DDS probe、完整 blocks、summary 與 aggregate manifest |
 
 結果代碼：0 `VERIFIED`、1 `BLOCKED`（環節缺失）、2 `BROKEN`（hash 不符 / 過期）。
 
-**量測 commit 注意事項**：Phase 3 gate 會確認量測 commit `7f0f160` 是 `HEAD` 的祖先，且 runtime 程式碼自那之後沒有變更。請使用完整 clone（不要 `--depth 1`），合併此歷史時不要 squash 或 rebase，否則 gate 會回報 `BROKEN`。
+封存的 Phase 3 量測固定驗證原始 commit `7f0f160`，以完整 Git 歷史檢查該 commit 仍為 `HEAD` 的祖先。以 `--raw-dir` 指定新增量測時，檢查還會確認量測版本的 runtime 程式與驗證版本相同，所有 run 的影像摘要一致。新量測的 `meta.json` 記錄排序後的 JPEG 檔名及每個檔案內容 SHA-256 所組成的摘要。
 
 **Pilot 資料**：`results/raw/ros2_phase3_pilot/` 保留作為紀錄；因量測時 working tree 為 dirty，其 gate 刻意回報 `BROKEN`，從未被使用。
 
@@ -93,7 +93,7 @@ python3 scripts/check_table_regeneration.py
 - 表格重建檢查
 - Dashboard bundle 檢查
 
-CI 不安裝 ROS 2；gate 回報 `BLOCKED` 時只當作警告，永遠不會被轉為 `VERIFIED`。
+資料來源的 CI 檢查只需標準函式庫。Gate 回報 `BLOCKED` 時，CI 將狀態顯示為警告。另行執行的 ROS 2 smoke 使用暫存測試影像和紀錄，供功能驗證。
 
 **GitHub Pages**（`.github/workflows/pages.yml`）比 CI 更嚴格：兩個 gate 必須回報 `VERIFIED`（`BLOCKED` 也會中止），表格必須可從 raw 重建、bundle 必須為最新，之後才只發布 `dashboard/`。發布內容只有 HTML / CSS / JS 與 bundle，不含 raw metadata。
 
