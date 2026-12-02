@@ -58,6 +58,7 @@ results/raw/{ros2,ros2_phase3_formal}/<run_id>.{csv,publisher.csv,meta.json,prob
 |---|---|---|
 | `scripts/check_runtime_provenance.py` | Phase 2 baseline（`results/raw/ros2/`） | raw → summary → OS profiles → simulation 的 hash 鏈 |
 | `scripts/check_phase3_provenance.py` | Phase 3 formal（`results/raw/ros2_phase3_formal/`） | 原始量測 commit `7f0f160`、102 次 clean run、25 項控制變因一致、DDS probe、完整 blocks、summary 與 aggregate manifest |
+| `scripts/ros2_sensitivity_tables.sh verify` | 敏感度 session 2026-12-02（`results/raw/ros2_sensitivity_20261202/`） | 封存檔案與 `SHA256SUMS`（624 個檔案）逐一相符；11 個條件各跑一次 `check_phase3_provenance.py --raw-dir`：量測 commit `f61ccd6` 為 `HEAD` 祖先且 runtime 程式未變、clean run、控制變因與影像摘要一致、DDS probe、完整 blocks、summary 與 aggregate manifest |
 
 結果代碼：0 `VERIFIED`、1 `BLOCKED`（環節缺失）、2 `BROKEN`（hash 不符 / 過期）。
 
