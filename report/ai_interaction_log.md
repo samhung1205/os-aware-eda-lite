@@ -531,3 +531,19 @@ Implementation decision:
 - Added an ordered JPEG content digest to run metadata, removed black-frame substitution, and added a real ROS 2 Humble integration smoke. The smoke checked Legacy and Deadline-Guard launches and verified that a corrupt JPEG invalidates the run. Temporary smoke outputs are functional test evidence. The historical gate now pins the exact original measurement commit. New datasets require a consistent input digest and matching runtime source.
 - Added an interleaved sensitivity protocol covering deadline and queue capacity across 51 blocks (153 runs). It preserves a separate evidence chain for each condition and session. No new sensitivity measurements have been included in the report.
 - Re-ran EDA-Lite for XXS and S using the 75 hash-verified Phase 2 OS profiles. The 900 simulation rows show variation in the estimated cost and the same partition within each model/scheduler/SRAM combination.
+
+### 2026-12-12 · Dashboard 閱讀順序
+
+首頁以第三階段主要條件的配對差值作為入口，讓讀者能接著比較排程、探索 SRAM 模擬或驗證量測。固定速率比較圖與架構圖可按需展開。模擬頁先說明層間資料重用，再提供完整數值摘要。
+
+### 2026-12-12 · 兩層融合 RTL 驗證
+
+選用無權重的 INT8 ReLU 與飽和乘二，以隔離層間資料搬移。以相同輸入和外部記憶體介面比較兩種切分，在深度 1、3 的 FIFO 上執行 Verilator 測試，並將獨立計數與既有 EDA-Lite 成本函式核對。四組輸出及搬移量均符合預期。結果表在 `results/csv/two_layer_rtl.csv`。
+
+### 2026-12-12 · FIFO 實體設計比較
+
+將同一兩層 RTL 在 Nangate45 上分別以深度 1、2、3、4、8 綜合與繞線。以固定時脈下的整體標準元件面積與完整工作負載完成時間比較，2 格的面積時間積最低，4 格達到所測的最短完成時間。資料、假設與工具版本見 `report/TWO_LAYER_PHYSICAL.md`。
+
+### 兩個 EDA 里程碑上網
+
+首頁保留分流入口，硬體頁先說明融合如何省去中間張量的外部寫入與讀回，再解釋 FIFO 深度的取捨。頁面使用兩個里程碑的 CSV 產生離線資料，進階表格可手動展開。

@@ -1,0 +1,5 @@
+fifo_depth,mode,predicted_B,rtl_input_read_B,rtl_intermediate_write_B,rtl_intermediate_read_B,rtl_output_write_B,rtl_total_B,delta_B,cycles
+1,layerwise,1024,256,256,256,256,1024,0,2070
+1,fused,512,256,0,0,256,512,0,1035
+3,layerwise,1024,256,256,256,256,1024,0,1016
+3,fused,512,256,0,0,256,512,0,507

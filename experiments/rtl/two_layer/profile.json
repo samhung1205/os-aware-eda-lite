@@ -1,0 +1,7 @@
+{
+  "model_name": "relu_saturating_double_int8",
+  "layers": [
+    {"name": "relu", "op_type": "relu_int8", "input_kb": 0.25, "output_kb": 0.25, "weight_kb": 0, "compute_macs": 0, "fusible": true},
+    {"name": "double", "op_type": "saturating_shift", "input_kb": 0.25, "output_kb": 0.25, "weight_kb": 0, "compute_macs": 0, "fusible": true}
+  ]
+}
