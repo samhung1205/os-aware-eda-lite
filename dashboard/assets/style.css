@@ -561,3 +561,33 @@ footer.foot {
   .controls, .lang-toggle, .nav-toggle { display: none; }
   .plate { --surface: #fff; --ink: #000; --ink-2: #333; --ink-3: #555; --muted: #666; --grid: #ddd; --axis: #999; --ref: #000; }
 }
+
+.overview-intro { align-items: center; padding-block: var(--sp-5) var(--sp-7); }
+.overview-intro h2 + p { max-width: 31em; color: var(--ink-2); line-height: 1.65; }
+.reading-result { padding-inline-start: var(--sp-5); border-inline-start: 3px solid var(--s2); }
+.reading-result p { margin: var(--sp-2) 0; }
+.effect-value { display: block; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.2; }
+.effect-value small { font-size: var(--fs-lg); }
+.reading-result .cmp { margin-block: var(--sp-4); }
+.reading-paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-5); padding-block: var(--sp-5); border-block: 1px solid var(--border-strong); }
+.reading-paths a { color: var(--ink); text-decoration: none; }
+.reading-paths strong { text-decoration: underline; text-underline-offset: 4px; }
+.reading-paths span { display: block; margin-top: var(--sp-2); color: var(--ink-3); font-size: var(--fs-md); }
+.overview-detail { margin-top: var(--sp-4); }
+.overview-detail summary { cursor: pointer; padding-block: var(--sp-3); font-weight: 700; }
+.simulation-scope { color: var(--ink-3); font-size: var(--fs-md); max-width: var(--measure); }
+@media (max-width: 760px) {
+  .overview-intro, .reading-paths { grid-template-columns: 1fr; }
+  .reading-result { padding-inline-start: var(--sp-4); }
+}
+.eda-story { padding-bottom: var(--sp-6); border-bottom: 1px solid var(--border-strong); margin-bottom: var(--sp-6); }
+.eda-story p, .eda-transfer { max-width: var(--measure); }
+.eda-story h2 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.15; }
+.eda-story h3 { margin-top: var(--sp-6); }
+.eda-transfer { background: var(--surface-2); padding: var(--sp-4); }
+.eda-transfer dt, .eda-verdict strong { font-weight: bold; }
+.eda-transfer dd { margin: 0; padding-block: .4em; }
+.eda-transfer dd + dt { margin-top: 1em; }
+.eda-transfer strong { display: block; color: var(--ink); }
+.eda-table { overflow-x: auto; max-width: 100%; }
+.eda-table caption { text-align: start; padding-block: .6em; }

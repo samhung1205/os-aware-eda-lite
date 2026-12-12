@@ -17,7 +17,7 @@
     <div class="topbar-inner">
       <div class="brand">
         <h1><a href="index.html#overview">OS-Aware Edge AI Runtime</a></h1>
-        <span class="sub" data-zh="EDA-Lite 離線 layer-fusion cost model">EDA-Lite offline layer-fusion cost model</span>
+        <span class="sub" data-zh="層融合與晶片緩衝器">Layer fusion and on-chip buffers</span>
         <span class="spacer"></span>
         <span class="tag estimate" title="Simulation outputs in cost-model units; not measured on hardware" data-zh-title="模擬輸出，單位是 cost-model units；不是硬體實測">
           <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.8v3.6M8 10.6v.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -42,7 +42,7 @@
   </main>
   <footer class="foot">
     <span><span data-zh="來源：">Source: </span><code>results/csv/eda_lite_mobilevit_profile_sweep.csv</code> (+ <code>.provenance.json</code>)<span data-zh="，由 ">, via </span><code>python3 -m src.dashboard.build_data</code><span data-zh=" 產生"></span></span>
-    <span data-zh="僅為估計值。本頁沒有任何數字是 runtime 或 energy 實測。">Estimates only. Nothing on this page is a runtime or energy measurement.</span>
+    <span data-zh="兩層範例使用 two_layer_rtl.csv 與 two_layer_physical.csv。">Two-layer sources: two_layer_rtl.csv and two_layer_physical.csv.</span>
     <span><span data-zh="原始碼與 README：">Source code and README: </span><a href="https://github.com/samhung1205/os-aware-eda-lite"><code>github.com/samhung1205/os-aware-eda-lite</code></a></span>
   </footer>
   <script>
@@ -58,6 +58,7 @@
   <script src="data/dashboard_data.js"></script>
   <script src="assets/charts.js"></script>
   <script src="assets/ui.js"></script>
+  <script src="assets/two_layer.js"></script>
   <script src="assets/simulation.js"></script>
   <script src="assets/nav.js"></script>
 </body>

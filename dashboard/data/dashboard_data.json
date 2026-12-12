@@ -22966,6 +22966,18 @@
    "sha256": "351315636dc07a0d8c83b2ef5d9e7452855a899fb74e299794fa13a515f3f79c"
   },
   {
+   "path": "results/csv/two_layer_physical.csv",
+   "role": "Routed FIFO comparison",
+   "role_zh": "FIFO 繞線後比較",
+   "sha256": "bfad6551d96d6867a1b02acf085f61f96be1e0522e4a828d9024b23e55eb053c"
+  },
+  {
+   "path": "results/csv/two_layer_rtl.csv",
+   "role": "RTL byte-transfer counts",
+   "role_zh": "RTL 搬移計數",
+   "sha256": "d31a1ce4c5e7ef233e9179f78672fdecf925c41cc82a889f65d0dedcf8081262"
+  },
+  {
    "path": "results/raw/ros2/fps_sweep_mobilevit_s_normal_10fps_qos5_d0_b2r1.meta.json",
    "role": "run metadata",
    "role_zh": "run metadata",
@@ -24027,5 +24039,114 @@
    "role_zh": "run metadata",
    "sha256": "50d2f677cc85df30e8500074730bde9437bcc42e17a029c3f3769c8754d948df"
   }
- ]
+ ],
+ "two_layer": {
+  "physical": [
+   {
+    "area_time_um2_ns": "1277713.71",
+    "depth_B": "1",
+    "duration_at_3ns_ns": "3105",
+    "fused_cycles": "1035",
+    "hold_slack_ns": "0.00609443",
+    "route_drc_errors": "0",
+    "routed_cell_area_um2": "411.502",
+    "setup_slack_ns": "1.98783",
+    "synth_cell_area_um2": "370.538"
+   },
+   {
+    "area_time_um2_ns": "859426.05",
+    "depth_B": "2",
+    "duration_at_3ns_ns": "1725",
+    "fused_cycles": "575",
+    "hold_slack_ns": "0.00699094",
+    "route_drc_errors": "0",
+    "routed_cell_area_um2": "498.218",
+    "setup_slack_ns": "2.01596",
+    "synth_cell_area_um2": "454.328"
+   },
+   {
+    "area_time_um2_ns": "906677.226",
+    "depth_B": "3",
+    "duration_at_3ns_ns": "1521",
+    "fused_cycles": "507",
+    "hold_slack_ns": "0.0109977",
+    "route_drc_errors": "0",
+    "routed_cell_area_um2": "596.106",
+    "setup_slack_ns": "2.02529",
+    "synth_cell_area_um2": "555.142"
+   },
+   {
+    "area_time_um2_ns": "1003156.224",
+    "depth_B": "4",
+    "duration_at_3ns_ns": "1464",
+    "fused_cycles": "488",
+    "hold_slack_ns": "0.00355284",
+    "route_drc_errors": "0",
+    "routed_cell_area_um2": "685.216",
+    "setup_slack_ns": "2.00829",
+    "synth_cell_area_um2": "632.814"
+   },
+   {
+    "area_time_um2_ns": "1503952.56",
+    "depth_B": "8",
+    "duration_at_3ns_ns": "1464",
+    "fused_cycles": "488",
+    "hold_slack_ns": "0.0110412",
+    "route_drc_errors": "0",
+    "routed_cell_area_um2": "1027.29",
+    "setup_slack_ns": "1.9314",
+    "synth_cell_area_um2": "998.298"
+   }
+  ],
+  "rtl": [
+   {
+    "cycles": "2070",
+    "delta_B": "0",
+    "fifo_depth": "1",
+    "mode": "layerwise",
+    "predicted_B": "1024",
+    "rtl_input_read_B": "256",
+    "rtl_intermediate_read_B": "256",
+    "rtl_intermediate_write_B": "256",
+    "rtl_output_write_B": "256",
+    "rtl_total_B": "1024"
+   },
+   {
+    "cycles": "1035",
+    "delta_B": "0",
+    "fifo_depth": "1",
+    "mode": "fused",
+    "predicted_B": "512",
+    "rtl_input_read_B": "256",
+    "rtl_intermediate_read_B": "0",
+    "rtl_intermediate_write_B": "0",
+    "rtl_output_write_B": "256",
+    "rtl_total_B": "512"
+   },
+   {
+    "cycles": "1016",
+    "delta_B": "0",
+    "fifo_depth": "3",
+    "mode": "layerwise",
+    "predicted_B": "1024",
+    "rtl_input_read_B": "256",
+    "rtl_intermediate_read_B": "256",
+    "rtl_intermediate_write_B": "256",
+    "rtl_output_write_B": "256",
+    "rtl_total_B": "1024"
+   },
+   {
+    "cycles": "507",
+    "delta_B": "0",
+    "fifo_depth": "3",
+    "mode": "fused",
+    "predicted_B": "512",
+    "rtl_input_read_B": "256",
+    "rtl_intermediate_read_B": "0",
+    "rtl_intermediate_write_B": "0",
+    "rtl_output_write_B": "256",
+    "rtl_total_B": "512"
+   }
+  ]
+ }
 }

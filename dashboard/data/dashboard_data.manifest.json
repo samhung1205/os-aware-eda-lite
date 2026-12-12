@@ -58,6 +58,14 @@
    "sha256": "351315636dc07a0d8c83b2ef5d9e7452855a899fb74e299794fa13a515f3f79c"
   },
   {
+   "path": "results/csv/two_layer_physical.csv",
+   "sha256": "bfad6551d96d6867a1b02acf085f61f96be1e0522e4a828d9024b23e55eb053c"
+  },
+  {
+   "path": "results/csv/two_layer_rtl.csv",
+   "sha256": "d31a1ce4c5e7ef233e9179f78672fdecf925c41cc82a889f65d0dedcf8081262"
+  },
+  {
    "path": "results/raw/ros2/fps_sweep_mobilevit_s_normal_10fps_qos5_d0_b2r1.meta.json",
    "sha256": "0a35a21693502cbb1b32a854ef7ac6d751445aca5ade61337f1de46e6514eb31"
   },
@@ -769,11 +777,11 @@
  "outputs": [
   {
    "path": "dashboard/data/dashboard_data.js",
-   "sha256": "60c661028842c2013c5c87d26d29cffc85c47b874bc38e33744f7d1c15bd27a8"
+   "sha256": "a0fbcf6ddc23ccc9eb40dbb0732044aa645cfe58589318dea3799449b59711c5"
   },
   {
    "path": "dashboard/data/dashboard_data.json",
-   "sha256": "9cdaece2613c2a5e93e6700909112825c7970eb1b679fc275dbb3a282e04d96a"
+   "sha256": "7680161fbcddcff9cc208ac2da316e52e287177b9a3ea1b32fc36521c4bcb039"
   }
  ],
  "schema": "dashboard_data_manifest/v1"

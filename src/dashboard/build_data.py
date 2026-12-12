@@ -15,6 +15,7 @@ Reads only:
 * EDA-Lite *simulation estimates* ``results/csv/eda_lite_mobilevit_profile_sweep.csv``
   (built-in OS profiles only, verified through its ``.provenance.json`` sidecar) for the
   separate simulation page.
+* Two-layer RTL transfer counts and routed FIFO results from the two_layer CSVs.
 
 Pilot, legacy-unverified and example data are never read: any source path containing
 one of ``FORBIDDEN_PATH_TOKENS`` or any run id outside the formal run tags is an error.
@@ -121,6 +122,8 @@ ROLE_ZH = {
     "aggregate manifest": "aggregate manifest",
     "run metadata": "run metadata",
     "runtime summary manifest": "runtime summary manifest",
+    "RTL byte-transfer counts": "RTL 搬移計數",
+    "Routed FIFO comparison": "FIFO 繞線後比較",
     "simulation provenance sidecar": "模擬 provenance sidecar",
 }
 PRIMARY_CONDITION = "s20"
@@ -835,12 +838,15 @@ def build_bundle(root: Path) -> tuple[dict[str, Any], list[dict[str, str]]]:
     mech = build_mechanism(sched)
     kpis, findings = build_kpis(base, sched, mech)
     sim = build_simulation(src)
+    rtl = src.csv("results/csv/two_layer_rtl.csv", "RTL byte-transfer counts")
+    physical = src.csv("results/csv/two_layer_physical.csv", "Routed FIFO comparison")
     arms = [{"id": k, **v} for k, v in ARMS.items()]
     bundle = {
         "schema": SCHEMA, "generator": GENERATOR,
         "primary_condition": PRIMARY_CONDITION,
         "arms": arms, "kpis": kpis, "findings": findings,
         "baseline": base, "scheduling": sched, "mechanism": mech, "simulation": sim,
+        "two_layer": {"rtl": rtl, "physical": physical},
         "excluded": EXCLUDED,
         "sources": [{**r, "role_zh": ROLE_ZH.get(r["role"], r["role"])}
                     for r in sorted(src.records.values(), key=lambda r: r["path"])],

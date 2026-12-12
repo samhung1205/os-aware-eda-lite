@@ -41,13 +41,12 @@
   const samePartition = Object.values(parts).every((s) => s.size === 1);
 
   sec.innerHTML = `
-    <div class="view-head"><h2>${L("Layer fusion under an SRAM budget", "SRAM 預算下的 layer fusion")}</h2>
-    <p>${L("EDA-Lite splits a simplified MobileViT block profile into fused subgraphs that fit a given on-chip SRAM, then estimates DRAM traffic, energy and latency with a lightweight cost model. It is inspired by the EDA compiler paper; it does not reproduce it.",
-      "EDA-Lite 把簡化的 MobileViT block profile 切成能放進指定 on-chip SRAM 的 fused subgraph，再用輕量 cost model 估計 DRAM traffic、energy 與 latency。它受 EDA compiler 論文啟發，但並不重現該論文。")}</p></div>
-    <div class="callout est"><p>${L(`<b>Estimates, not measurements.</b> ${esc(D.simulation.note)} The verified ROS 2 results on the <a href="index.html#overview">measured dashboard</a> do not depend on anything on this page.`,
-      `<b>這些是估計值，不是實測。</b> ${esc(D.simulation.note_zh || D.simulation.note)} <a href="index.html#overview">實測 dashboard</a> 上已驗證的 ROS 2 結果與本頁內容完全無關。`)}</p></div>
+    ${twoLayerWalkthrough(D.two_layer, L)}
+    <div class="view-head"><h2>${L("Explore SRAM budgets in MobileViT", "延伸探索：MobileViT 需要多少 SRAM？")}</h2>
+    <p>${L("If an intermediate result fits in SRAM, the next layer can use it directly. Compare the no-fusion baseline with fused layers to see how much traffic each SRAM budget sends to external DRAM.", "如果中間結果放得進晶片上的 SRAM，下一層就能直接使用。先看下圖：比較逐層執行（layerwise）和融合執行，在不同 SRAM 容量下需要搬移多少資料到外部 DRAM。")}</p></div>
+    <p class="simulation-scope">${L("Model estimates from simplified MobileViT blocks and built-in OS profiles. For host measurements, see the", "本頁以簡化 MobileViT 區塊與內建 OS 情境估算。主機上的影格排程實測請見")} <a href="index.html#overview">${L("ROS 2 benchmark", "ROS 2 實驗")}</a>${L(".", "。")}</p>
     <div class="controls" id="c"></div>
-    <div id="stats"></div>
+
     <div class="grid section-gap">
       <div class="span-8 fig"><div class="fig-head"><div class="titles"><h3 id="t1"></h3><p class="fig-sub" id="s1"></p></div><span class="tag estimate">${L("Estimate", "估計值")}</span></div>
         <div class="legend" id="lg"></div><div class="chart" id="ch"></div><p class="fig-note" id="n1"></p></div>
@@ -62,6 +61,7 @@
           <li>${L("Profiles are coarse block summaries, not ONNX-exact graphs; energy and latency are in cost-model units.", "Profile 是粗略的 block 摘要，不是 ONNX 精確的計算圖；energy 與 latency 的單位都是 cost-model units。")}</li>
         </ul></div>
     </div>
+    <details class="overview-detail"><summary>${L("Summary at the largest SRAM budget", "展開最大 SRAM 容量的比較摘要")}</summary><div id="stats"></div></details>
     <div class="section-gap" id="tbl"></div>`;
 
   const c = sec.querySelector("#c");

@@ -2,6 +2,8 @@
 
 在資源受限的 Linux 主機上，量測 **ROS 2 MobileViT 偵測節點的 frame scheduling（影格排程）**，並附一個離線的 **EDA-Lite layer-fusion simulator（層融合模擬器）**。
 
+初次看硬體部分，可從首頁選「探索晶片記憶體」：先追蹤 256 B 中間結果的一寫一讀，再看面積與速度如何決定 FIFO 深度。[硬體頁預覽](docs/images/dashboard_simulation.png)
+
 這份 README 是**使用說明書**：說明這個專案是什麼、怎麼安裝、怎麼看 Dashboard、怎麼執行模擬器與 ROS 2 實驗、怎麼驗證資料。研究結果的完整論述、開發過程與紀錄放在 [`docs/`](docs/)。
 
 ![Dashboard 總覽](docs/images/dashboard_overview.png)
@@ -103,16 +105,18 @@ Dashboard 是放在 [`dashboard/`](dashboard/) 的純靜態網站（HTML / CSS /
 - 啟動前會執行 `python3 -m src.dashboard.build_data --check`；資料過期時拒絕啟動並提示重建指令。
 - 按 `Ctrl-C` 停止。
 
+網站是靜態 HTML、CSS 和 JavaScript，可離線瀏覽。Docker 用在 §5.7 的實體設計實驗，以同一個 Linux 映像固定 Yosys、OpenROAD 與 Nangate45 製程庫。瀏覽網頁只需要瀏覽器。
+
 ### 4.2 五個主要頁面 + 模擬頁
 
 | 頁面 | 網址 | 回答的問題 |
 |---|---|---|
-| **Overview** 總覽 | `index.html#overview` | 研究問題；主要結果（S 20 FPS：Latest-Frame 26.5 % → Deadline-Guard 15.9 %，Adaptive 15.9 % 並列；−10.65 pp、95 % CI）與限制說明；系統架構圖（點擊可開啟原尺寸 SVG） |
+| **Overview** 總覽 | `index.html#overview` | 先讀主要實驗（S 20 FPS、100 ms），再選比較排程、探索晶片記憶體或核對實測資料。跨條件圖與系統架構可展開 |
 | **Baseline** 基準測試 | `index.html#baseline` | Throughput 飽和、drop model `1 − 1/ρ`、queue depth 與 latency、注入延遲（Phase 2） |
 | **Scheduling** 排程比較 | `index.html#scheduling` | 每個條件下六種 policy：每個 run 的點、block 間連線、paired difference 與 95 % CI；legacy 比較獨立成一個面板 |
 | **Mechanism** 運作機制 | `index.html#mechanism` | Deadline-Guard 如何決定 serve / drop 的概念示意（標示 *Concept illustration*，範例數值非實測）；之後是標示 *Measured* 的量測圖：Frame-age bound vs deadline、drop / late 分解、queueing age、Adaptive − Guard ablation、動態負載 |
 | **Evidence** 驗證證據 | `index.html#evidence` | Hash-chain 檢查、run 清單、每個 `meta.json` 的控制變因、方法、限制、排除資料、各來源的 SHA-256 |
-| **EDA-Lite simulation**（獨立頁） | `simulation.html` | 不同 SRAM budget、scheduler、OS profile 下的 layer-fusion 估計值，全頁標示 *Estimates* |
+| **EDA-Lite simulation**（獨立頁） | `simulation.html` | 依序看懂兩個 EDA 里程碑，再操作 MobileViT 的 SRAM 模擬。第一個比較逐層與融合的記憶體搬移，第二個比較五種 FIFO 深度的面積與時間 |
 
 | Scheduling | Mechanism | 手機版 |
 |---|---|---|
@@ -242,6 +246,31 @@ CSV 含多個模型時，**一定要加 `--plot-model`**，避免把不同模型
 - 所有 energy / latency 都是 **cost-model 單位的估計值**，不是硬體量測；摘要中 scheduler 平手會標成 `greedy=dp`。
 
 成本模型公式、profile 與 config 格式見 [`docs/REFERENCE.md`](docs/REFERENCE.md)。
+
+### 5.6 用 RTL 核對兩層融合的搬移量
+
+範例將 256 個 signed INT8 值依序做 ReLU 和飽和乘二，逐層與融合兩條路徑共用同一個可停頓的 FIFO。逐層路徑會先把整個中間張量寫回外部記憶體，再讀回執行第二層；融合路徑從 FIFO 直接取值。本例無權重讀取，模型單位 1 KB 取 1,024 B。EDA-Lite 使用既有的 `estimate_subgraph_dram_traffic_kb` 計算指定切分的總量。
+
+從 repo 根目錄執行下列指令。RTL 驗證需 Verilator（本次使用 5.054）、make 和支援 C++20 的編譯器。編譯在暫存目錄進行。
+
+```bash
+python3 -m experiments.rtl.two_layer.verify > /tmp/two_layer_rtl.csv &&
+  diff -u results/csv/two_layer_rtl.csv /tmp/two_layer_rtl.csv
+```
+
+[逐組對照表（CSV）](results/csv/two_layer_rtl.csv) 中的 RTL 位元組數來自模擬記憶體介面上成功的讀寫交握，每筆 1 B。測試覆蓋所有 INT8 值、FIFO 滿載、讀寫停頓與恢復，並逐位址確認結果。週期數包含測試平台施加的固定停頓。這項驗證的範圍是外部資料搬移量；晶片能耗、時脈、實體 SRAM 面積與 DRAM burst 開銷需另行評估。[RTL 與驗證程式](experiments/rtl/two_layer/)
+
+### 5.7 用 Yosys 與 OpenROAD 選擇 FIFO 深度
+
+FIFO（先進先出佇列）暫存第一層算完、第二層還來不及接收的資料。這個設計每格放 1 byte。Yosys 將 RTL 映射到製程庫的邏輯閘與暫存器；OpenROAD 決定元件位置、建構時脈樹並繞線，再根據線路的寄生電阻與電容分析時序。我們對同一個兩層運算單元改變 FIFO 深度，讓面積和執行週期可以一起比較。
+
+在已啟動 Docker、安裝 Verilator 與 C++ 編譯器的主機上，從 repo 根目錄執行下列命令。參數是新建的工作目錄，裡面會保留各深度的綜合報告、繞線結果與時序報告。
+
+```bash
+bash experiments/rtl/two_layer/physical/run.sh /tmp/two_layer_layout > /tmp/two_layer_layout.csv
+```
+
+[面積與時序比較表](results/csv/two_layer_physical.csv) · [設計條件與選型解讀](report/TWO_LAYER_PHYSICAL.md)
 
 ---
 

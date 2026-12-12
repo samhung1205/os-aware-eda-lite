@@ -1,0 +1,6 @@
+create_clock -name clk -period 3.0 [get_ports clk]
+set_input_delay 0.3 -clock clk [all_inputs -no_clocks]
+set_output_delay 0.3 -clock clk [all_outputs]
+set_clock_uncertainty 0.1 [get_clocks clk]
+set_driving_cell -lib_cell BUF_X1 [all_inputs -no_clocks]
+set_load 5 [all_outputs]
